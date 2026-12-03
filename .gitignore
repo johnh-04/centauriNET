@@ -1,0 +1,9 @@
+# Contact-form secrets (copy config.example.php → config.php)
+config.php
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

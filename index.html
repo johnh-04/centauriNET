@@ -1,140 +1,1112 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CentauriNET — Intelligence at the edge of the Solar System</title>
+  <meta name="description" content="CentauriNET is an early-stage Italian deep-tech company building autonomous, on-board AI for spacecraft and the edge: the CENTAURI-1 probe concept, the SOft spacecraft operating system and the TeamBRO office assistant.">
+  <meta name="theme-color" content="#0B1630">
+  <meta name="color-scheme" content="dark">
 
-    <head>
+  <!-- TODO: replace https://centaurinet.example with the real domain everywhere
+       (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml). -->
+  <link rel="canonical" href="https://centaurinet.example/">
 
-        <title>CentauriNET</title>
-        <link rel="icon" type="image/x-icon" href="./public/favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta charset="utf-8">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <link rel="stylesheet" href="./style.css">
-        <link href="./home.css" rel="stylesheet">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CentauriNET">
+  <meta property="og:title" content="CentauriNET — Intelligence at the edge of the Solar System">
+  <meta property="og:description" content="Autonomous, on-board AI for places where humans can't be in the loop — from deep-space probes to the desk next to you.">
+  <meta property="og:url" content="https://centaurinet.example/">
+  <meta property="og:image" content="https://centaurinet.example/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CentauriNET logo: a gold orbital arc with a small satellite and three white stars on deep navy.">
+  <meta property="og:image" content="https://centaurinet.example/assets/img/og-image.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CentauriNET — Intelligence at the edge of the Solar System">
+  <meta name="twitter:description" content="Autonomous, on-board AI for places where humans can't be in the loop.">
+  <meta name="twitter:image" content="https://centaurinet.example/assets/img/og-image.jpg">
 
-    </head>
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-    <body>
+  <!-- Fonts: self-hosted; preload the two used above the fold -->
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
-        <div class="home-container">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
 
-            <section class="home-hero">
+  <!-- Flag JS early so .reveal elements start hidden only when JS can reveal them -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js"></script>
 
-                <div class="home-menu">
-                    <div id="mobile-menu" class="home-mobile-navigation"> <!--mobile view-->
-                        <img alt="pastedImage" src="public/centauri-200h.jpg" width="150px">
-                        <div class="home-links">
-                            <a href="#features" class="Link">Features</a>
-                            <a href="" class="Link">Our Work</a>
-                            <a href="" class="Link">Team</a>
-                            <a href="" class="Link">Contact Us</a>
-                        </div>
-                        <div id="close-mobile-menu" class="home-close-mobile-menu">
-                            <svg viewBox="0 0 804.5714285714286 1024" class="home-icon">
-                                <path
-                                    d="M741.714 755.429c0 14.286-5.714 28.571-16 38.857l-77.714 77.714c-10.286 10.286-24.571 16-38.857 16s-28.571-5.714-38.857-16l-168-168-168 168c-10.286 10.286-24.571 16-38.857 16s-28.571-5.714-38.857-16l-77.714-77.714c-10.286-10.286-16-24.571-16-38.857s5.714-28.571 16-38.857l168-168-168-168c-10.286-10.286-16-24.571-16-38.857s5.714-28.571 16-38.857l77.714-77.714c10.286-10.286 24.571-16 38.857-16s28.571 5.714 38.857 16l168 168 168-168c10.286-10.286 24.571-16 38.857-16s28.571 5.714 38.857 16l77.714 77.714c10.286 10.286 16 24.571 16 38.857s-5.714 28.571-16 38.857l-168 168 168 168c10.286 10.286 16 24.571 16 38.857z">
-                                </path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="home-desktop-navigation"> <!--desktop view-->
-                        <nav class="home-centered">
-                            <div class="home-left">
-                                <img alt="image" src="public/centauri-200h.jpg" class="home-logo"> <!--logo1-->
-                                <div class="home-links1">
-                                    <a href="#features" class="Link">Features</a>
-                                    <a href="" class="Link">Our Work</a>
-                                    <a href="" class="Link">Team</a>
-                                    <a href="" class="Link">Contact Us</a>
-                                </div>
-                            </div>
-                            <div class="home-right">
-                                <span class="home-sign-up Link">Sign Up</span>
-                                <div class="home-get-started">
-                                    <span class="home-text007">Sign In</span>
-                                </div>
-                                <div id="open-mobile-menu" class="home-burger-menu">
-                                    <img alt="pastedImage" src="public/pastedimage-yxbd.svg" class="home-mobile-menu-button">
-                                </div>
-                            </div>
-                        </nav>
-                    </div>
-                </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CentauriNET",
+    "url": "https://centaurinet.example/",
+    "logo": "https://centaurinet.example/assets/logos/centaurinet-emblem-512.webp",
+    "description": "Early-stage Italian deep-tech company building autonomous, intelligent systems at the edge — from deep space to the office.",
+    "slogan": "Intelligence at the edge of the Solar System.",
+    "address": { "@type": "PostalAddress", "addressCountry": "IT" },
+    "founder": [
+      { "@type": "Person", "name": "Giovanni Pio Martello", "jobTitle": "Co-Founder & Technical CEO" },
+      { "@type": "Person", "name": "Daniele Di Spirito", "jobTitle": "Co-Founder & CTO" },
+      { "@type": "Person", "name": "Maurizio Camposeo", "jobTitle": "Co-Founder & VP of Engineering" }
+    ],
+    "sameAs": []
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-                <header class="home-header">
-                    <h1 class="home-text008">Welcome to CentauriNET</h1>
-                    <p class="home-text009">We are a young Startup that aims to create something new.</p>
-                    <div class="home-get-started1">
-                        <span class="home-text010">Get started</span>
-                    </div>
-                </header>
+  <!-- ===================================================================
+       SVG sprite: brand motifs + icons, referenced with <use href="#…">
+       =================================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Four-pointed star from the logo -->
+      <symbol id="sym-star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/>
+      </symbol>
+      <!-- Mini satellite with dish (centred on 0,0) -->
+      <symbol id="sym-sat" viewBox="-12 -12 24 24" overflow="visible">
+        <g fill="currentColor">
+          <rect x="-2.8" y="-2.4" width="5.6" height="5" rx="0.6"/>
+          <rect x="-11" y="-1.3" width="6.6" height="3" rx="0.4"/>
+          <rect x="4.4" y="-1.3" width="6.6" height="3" rx="0.4"/>
+          <rect x="-4.6" y="-0.1" width="1.9" height="0.7"/>
+          <rect x="2.7" y="-0.1" width="1.9" height="0.7"/>
+          <path d="M-4.4-7.2Q0-1.6 4.4-7.2Z"/>
+          <rect x="-0.35" y="-9.6" width="0.7" height="5"/>
+          <circle cx="0" cy="-10" r="1"/>
+        </g>
+      </symbol>
+      <!-- SOft mark: the open orbit arc becomes an "S" around a chip -->
+      <symbol id="sym-soft" viewBox="0 0 64 64">
+        <g fill="none" stroke-linecap="round">
+          <path stroke="#b9964b" stroke-width="2.4" d="M40.4 13.9A11 11 0 1 0 32 32a11 11 0 1 1-8.4 18.1"/>
+          <rect x="24" y="24" width="16" height="16" rx="2.5" fill="#0e1c36" stroke="#eef5fd" stroke-width="1.8"/>
+          <path stroke="#eef5fd" stroke-width="1.8" d="M28 24v-3M32 24v-3M36 24v-3M28 40v3M32 40v3M36 40v3M24 28h-3M24 32h-3M24 36h-3M40 28h3M40 32h3M40 36h3"/>
+        </g>
+        <rect x="29" y="29" width="6" height="6" rx="1" fill="#b9964b"/>
+        <path fill="#eef5fd" d="M48 3C48.5 7.4 50 8.9 54.4 9.4 50 9.9 48.5 11.4 48 15.8 47.5 11.4 46 9.9 41.6 9.4 46 8.9 47.5 7.4 48 3Z"/>
+      </symbol>
+      <!-- TeamBRO mark: outline microphone + sound wave + the CentauriNET star -->
+      <symbol id="sym-teambro" viewBox="0 0 64 64">
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#b9964b" stroke-width="2.2">
+            <rect x="24" y="12" width="14" height="24" rx="7"/>
+            <path d="M18 28a13 13 0 0 0 26 0M31 41v9M24 51h14"/>
+          </g>
+          <path stroke="#d6b873" stroke-width="2" d="M48 20a11 11 0 0 1 0 16"/>
+          <path stroke="#d6b873" stroke-width="2" stroke-opacity=".6" d="M53 15a18 18 0 0 1 0 26"/>
+          <path stroke="#eef5fd" stroke-width="1.4" d="M27.5 20h7M27.5 25h7"/>
+        </g>
+        <path fill="#eef5fd" d="M13 6C13.6 11 15.4 12.8 20.4 13.4 15.4 14 13.6 15.8 13 20.8 12.4 15.8 10.6 14 5.6 13.4 10.6 12.8 12.4 11 13 6Z"/>
+      </symbol>
+      <!-- Ground station dish (outline) -->
+      <symbol id="sym-dish" viewBox="0 0 48 48">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#b9964b" stroke-width="1.8"><path d="M7 20Q15 38 35 23Z"/><path d="M20 28l9-13M27 14l2 1"/><path d="M20 29l-4 13h10l-3-11"/><path d="M12 42h20"/></g>
+          <path stroke="#7fe3ff" stroke-width="1.5" stroke-opacity=".9" d="M34 10a6 6 0 0 1 4 4M36 5a11 11 0 0 1 7 7"/>
+        </g>
+      </symbol>
+      <!-- Probe glyph for the network node (sat + orbit) -->
+      <symbol id="sym-probe" viewBox="0 0 64 64">
+        <g fill="none" stroke-linecap="round"><path stroke="#b9964b" stroke-width="2" stroke-dasharray="1 5" d="M8 44a26 14 -20 0 0 48-22"/></g>
+        <use href="#sym-sat" x="16" y="16" width="32" height="32" style="color:#b9964b"/>
+        <path fill="#eef5fd" d="M14 8C14.5 12.4 16 13.9 20.4 14.4 16 14.9 14.5 16.4 14 20.8 13.5 16.4 12 14.9 7.6 14.4 12 13.9 13.5 12.4 14 8Z"/>
+      </symbol>
+      <symbol id="ico-linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75V21h-4v-5.1c0-1.22-.02-2.8-1.75-2.8-1.75 0-2.02 1.3-2.02 2.7V21h-4V9.75Z"/>
+      </symbol>
+      <symbol id="ico-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.05.08 1.6 1.08 1.6 1.08.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.66-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.4-2.08 1.08-2.82-.1-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.21 2.52.1 2.79.68.74 1.08 1.67 1.08 2.82 0 4.02-2.46 4.9-4.8 5.16.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/>
+      </symbol>
+      <symbol id="ico-lock" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></g>
+      </symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-5-5 5 5-5 5"/>
+      </symbol>
+    </defs>
+  </svg>
 
-                <div class="home-dashboard-preview">
-                    <div class="home-outline">
-                        <img alt="pastedImage" src="public/image-1000h.png" loading="lazy" class="home-image">
-                    </div>
-                </div>
+  <!-- ===================================================================
+       NAVBAR — transparent over the hero, navy + blur after scrolling
+       =================================================================== -->
+  <header class="site-nav" id="site-nav">
+    <nav class="container site-nav__inner" aria-label="Main">
+      <a class="site-nav__logo" href="#top" aria-label="CentauriNET — back to top">
+        <picture>
+          <img src="assets/logos/centaurinet-wordmark-320.webp"
+               srcset="assets/logos/centaurinet-wordmark-320.webp 320w, assets/logos/centaurinet-wordmark-640.webp 640w"
+               sizes="150px" width="320" height="99" alt="CentauriNET" decoding="async" fetchpriority="high">
+        </picture>
+      </a>
 
-            </section>
-    
-            <section class="home-features" id="features" style="background-color: #eff0f2 !important">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
 
-                <div class="home-title">
-                    <span class="home-text011">We want to do something amazing</span>
-                    <span class="home-text012">We have innovative ideas and we can't wait to make them real.</span>
-                </div>
-    
-                <div class="home-cards mb-4">
-                    <div class="home-container1">
-                        <div class="card">
-                            <img alt="pastedImage" src="public/pastedimage-l6p-200h.png" class="home-icon02">
-                            <span class="home-text013">Search Engine</span>
-                            <span class="home-text014">Search whatever you are thinking about, safely</span>
-                        </div>
-                        <div class="home-publish card">
-                            <img alt="pastedImage" src="public/pastedimage-mimg-200h.png" class="home-icon03">
-                            <span class="home-text015">Social Network</span>
-                            <span class="home-text016">Show the entire world what you are capable of</span>
-                        </div>
-                    </div>
-                </div>
+      <div class="site-nav__menu" id="site-menu">
+        <ul class="site-nav__links" role="list">
+          <li><a href="#mission">Mission <span class="mono">01</span></a></li>
+          <li><a href="#network">Network <span class="mono">02</span></a></li>
+          <li><a href="#centauri-1">CENTAURI-1 <span class="mono">03</span></a></li>
+          <li><a href="#soft">SOft <span class="mono">04</span></a></li>
+          <li><a href="#teambro">TeamBRO <span class="mono">05</span></a></li>
+          <li><a href="#ground">Ground <span class="mono">06</span></a></li>
+          <li><a href="#team">Team <span class="mono">08</span></a></li>
+          <li><a href="#contact">Contact <span class="mono">10</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
 
-            </section>
+  <main id="main">
+    <!-- =================================================================
+         HERO — The Deep Space Network (canvas in js/hero-canvas.js)
+         ================================================================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__scrim" aria-hidden="true"></div>
 
-            <footer class="home-footer" style="color: #fff !important">
-            
-                <div class="home-bottom">
-                    <img alt="pastedImage" src="public/logo.jpeg" width="80px" class="mb-4">
-                    <span>Copyright © Centauri - 2023</span>
-                </div>
-    
-            </footer>
-
+      <div class="container hero__content">
+        <p class="eyebrow">The Deep Space Network</p>
+        <h1 id="hero-title">Intelligence at the edge of the <span class="hero__accent">Solar System.</span></h1>
+        <p class="hero__sub">
+          <span class="brand">Centauri<sub>NET</sub></span> builds the on-board intelligence that lets machines
+          decide for themselves where no human can stay in the loop — from probes millions of kilometres away
+          to the desk next to yours.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#network">Explore the network <svg class="btn__arrow" width="18" height="18" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+          <a class="btn" href="#contact">Talk to us</a>
         </div>
-        
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-    
-        <script>
+      </div>
 
-            // Mobile menu
-            const mobileMenu = document.querySelector('#mobile-menu')
+      <div class="hero__hud container mono" aria-hidden="true">
+        <span>GS-01 · TRACKING 3 PROBES</span>
+        <span class="hero__hud-ok">◉ LINK OK</span>
+        <span class="hero__hud-utc" data-utc>UTC --:--:--</span>
+      </div>
+      <a class="hero__scroll mono" href="#mission">Scroll<span aria-hidden="true"></span></a>
+    </section>
 
-            // Buttons
-            const closeButton = document.querySelector('#close-mobile-menu')
-            const openButton = document.querySelector('#open-mobile-menu')
+    <!-- =================================================================
+         01 · MISSION — the problem: delay, bandwidth, autonomy
+         ================================================================= -->
+    <section class="section section--grid mission" id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">01 — Mission</p>
+          <h2 id="mission-title">Out there, nobody can wait for Earth.</h2>
+          <p class="lead">
+            A deep-space probe lives with three hard facts of physics: light is slow at planetary scale,
+            antennas are small, and the nearest engineer is a very long way away. The answer isn't a bigger
+            dish. It's a spacecraft that can think for itself.
+          </p>
+        </header>
 
-            // On openButton click, set the mobileMenu position left to -100vw
-            openButton.addEventListener('click', function() {
-                mobileMenu.style.transform = 'translateX(0%)'
-            })
+        <!-- Real physical figures (checked Dec 2026):
+             - Earth–Mars one-way light time ≈ 3 min (closest approach, ~55 million km) to ≈ 22 min (~400 million km)
+             - Voyager 1 reached one light-day from Earth on 18 Nov 2026 (NASA)
+             - Voyager 1 normal X-band downlink: 160 bit/s; S-band command uplink: 16 bit/s (NASA) -->
+        <ol class="facts" role="list">
+          <li class="fact card card--ticks reveal" style="--i:0">
+            <span class="fact__label mono">OWLT · Earth → Mars</span>
+            <p class="fact__value"><span>3–22</span><small>min</small></p>
+            <h3>Delay</h3>
+            <p>One-way light time to Mars, depending on where the two planets are in their orbits. A question and its answer can take three quarters of an hour.</p>
+          </li>
+          <li class="fact card card--ticks reveal" style="--i:1">
+            <span class="fact__label mono">OWLT · Earth → Voyager 1</span>
+            <p class="fact__value"><span>24</span><small>h</small></p>
+            <h3>Distance</h3>
+            <p>Voyager 1 crossed one light-day from Earth on 18&nbsp;November&nbsp;2026. Every command now takes a day to arrive — and another day for the reply.</p>
+          </li>
+          <li class="fact card card--ticks reveal" style="--i:2">
+            <span class="fact__label mono">Downlink · Voyager 1</span>
+            <p class="fact__value"><span>160</span><small>bit/s</small></p>
+            <h3>Bandwidth</h3>
+            <p>Voyager 1's normal data rate to a 70-metre antenna — commands go up at just 16&nbsp;bit/s. Raw data can't all come home: the spacecraft has to choose what matters.</p>
+          </li>
+        </ol>
 
-            // On closeButton click, set the mobileMenu position to 0vw
-            closeButton.addEventListener('click', function() {
-                mobileMenu.style.transform = 'translateX(100%)'
-            })
+        <div class="mission__statement reveal">
+          <figure class="mission__emblem">
+            <picture>
+              <img src="assets/logos/centaurinet-emblem-256.webp"
+                   srcset="assets/logos/centaurinet-emblem-256.webp 256w, assets/logos/centaurinet-emblem-512.webp 512w"
+                   sizes="(min-width: 64em) 220px, 160px" width="256" height="256"
+                   alt="" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <div>
+            <p class="eyebrow">Our mission</p>
+            <blockquote class="mission__quote">
+              <p>We build the intelligence that lets machines decide for themselves where humans can't be in the loop — from probes millions of kilometres away to the desk next to you.</p>
+            </blockquote>
+            <p class="mission__name">
+              Why <span class="brand">Centauri<sub>NET</sub></span>? Alpha Centauri is a triple star system —
+              <strong>A</strong>, <strong>B</strong> and <strong>Proxima</strong>. The three stars in our emblem are
+              the three founders and the three connected product lines, held together by one orbit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        </script>
+    <!-- Orbit divider: dotted gold arc + satellite (animated in main.js) -->
+    <svg class="orbit-divider" data-orbit viewBox="0 0 800 70" aria-hidden="true" focusable="false">
+      <path class="orbit-path" d="M10 62 Q400 -40 790 62"/>
+      <use class="orbit-star" href="#sym-star" x="392" y="46" width="16" height="16"/>
+      <g class="orbit-sat"><use href="#sym-sat" x="-11" y="-11" width="22" height="22"/></g>
+    </svg>
 
-    </body>
+    <!-- =================================================================
+         02 · THE NETWORK — interactive constellation (js/network-graph.js)
+         ================================================================= -->
+    <section class="section network" id="network" aria-labelledby="network-title">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow">02 — The Network</p>
+          <h2 id="network-title">One platform. Several missions.</h2>
+          <p class="lead">
+            <span class="brand">Centauri<sub>NET</sub></span> isn't a single-product startup. It's a network of
+            parallel projects that share one core competence: autonomous, intelligent systems at the edge —
+            from deep space to the office.
+          </p>
+        </header>
 
+        <div class="network__layout">
+          <!-- Each node is a real link: without JS (or on mobile) it's a plain list -->
+          <div class="graph" id="network-graph">
+            <svg class="graph__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+            <ul class="graph__nodes" role="list">
+              <li class="node node--core" data-node="core" data-links="c1 soft teambro ground next" style="--x:50%;--y:47%">
+                <a href="#network" class="node__link" aria-describedby="node-core-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#sym-star"/></svg></span>
+                  <span class="node__name"><span class="brand">Centauri<sub>NET</sub></span></span>
+                  <span class="node__tag mono">Core platform</span>
+                </a>
+                <p class="node__desc" id="node-core-desc">Edge AI + autonomy + reliability: one technology platform, shared by every project in the network.</p>
+              </li>
+              <li class="node" data-node="c1" data-links="core soft ground" style="--x:17%;--y:16%">
+                <a href="#centauri-1" class="node__link" aria-describedby="node-c1-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#sym-probe"/></svg></span>
+                  <span class="node__name">CENTAURI-1</span>
+                  <span class="node__tag mono">Flagship · probe</span>
+                </a>
+                <p class="node__desc" id="node-c1-desc">Our flagship mission concept: a deep-space probe with edge AI on board that triages its own science and predicts its own failures.</p>
+              </li>
+              <li class="node" data-node="soft" data-links="core c1 teambro" style="--x:83%;--y:16%">
+                <a href="#soft" class="node__link" aria-describedby="node-soft-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#sym-soft"/></svg></span>
+                  <span class="node__name">SOft</span>
+                  <span class="node__tag mono">Spacecraft OS</span>
+                </a>
+                <p class="node__desc" id="node-soft-desc">The operating system the probe needs: it keeps the critical flight software safe while AI runs next to it on constrained hardware.</p>
+              </li>
+              <li class="node" data-node="teambro" data-links="core soft" style="--x:86%;--y:80%">
+                <a href="#teambro" class="node__link" aria-describedby="node-teambro-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#sym-teambro"/></svg></span>
+                  <span class="node__name">TeamBRO</span>
+                  <span class="node__tag mono">Office assistant</span>
+                </a>
+                <p class="node__desc" id="node-teambro-desc">The same on-device AI, brought down to Earth: an office assistant that knows who's speaking and remembers what you said.</p>
+              </li>
+              <li class="node" data-node="ground" data-links="core c1" style="--x:14%;--y:80%">
+                <a href="#ground" class="node__link" aria-describedby="node-ground-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#sym-dish"/></svg></span>
+                  <span class="node__name">Ground Segment</span>
+                  <span class="node__tag mono">Mission ops</span>
+                </a>
+                <p class="node__desc" id="node-ground-desc">Mission operations: how a ground station talks to probes that are hours away — TT&amp;C, delay-tolerant networking, mission control.</p>
+              </li>
+              <li class="node node--locked" data-node="next" data-links="core" style="--x:50%;--y:92%">
+                <a href="#roadmap" class="node__link" aria-describedby="node-next-desc">
+                  <span class="node__orb"><svg aria-hidden="true"><use href="#ico-lock"/></svg></span>
+                  <span class="node__name">Next mission</span>
+                  <span class="node__tag mono">Classified 😉</span>
+                </a>
+                <p class="node__desc" id="node-next-desc">There's room in the constellation for more. The next node is still classified — check the roadmap.</p>
+              </li>
+            </ul>
+            <!-- Edge labels (desktop graph only) -->
+            <template id="edge-labels">
+              <span data-edge="c1 soft">runs on</span>
+              <span data-edge="soft teambro">same edge-AI stack</span>
+              <span data-edge="c1 ground">TT&amp;C · DTN</span>
+            </template>
+          </div>
+
+          <aside class="graph-card card card--ticks" id="graph-card" aria-live="polite">
+            <span class="graph-card__label mono">Node · <span data-card-id>CORE</span></span>
+            <h3 data-card-title><span class="brand">Centauri<sub>NET</sub></span></h3>
+            <p data-card-desc>Edge AI + autonomy + reliability: one technology platform, shared by every project in the network.</p>
+            <p class="graph-card__links mono" data-card-links>Linked to: CENTAURI-1 · SOft · TeamBRO · Ground · Next</p>
+            <a class="btn btn--sm" href="#centauri-1" data-card-go hidden>Go to section <svg class="btn__arrow" width="16" height="16" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+            <p class="graph-card__hint">Hover or tap a node to see how it connects.</p>
+          </aside>
+        </div>
+
+        <ol class="chain" role="list">
+          <li class="chain__item reveal" style="--i:0"><span class="star" aria-hidden="true"></span><p><strong>The probe needs SOft.</strong> CENTAURI-1 can only trust on-board AI if something guarantees the spacecraft survives when that AI fails.</p></li>
+          <li class="chain__item reveal" style="--i:1"><span class="star" aria-hidden="true"></span><p><strong>SOft makes AI safe on constrained hardware.</strong> Isolation, energy-aware scheduling and a software radiation shield for commercial chips.</p></li>
+          <li class="chain__item reveal" style="--i:2"><span class="star" aria-hidden="true"></span><p><strong>TeamBRO brings it down to Earth.</strong> The same on-device, privacy-first AI — this time on a desk instead of in orbit.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · CENTAURI-1 — flagship deep-space probe (js/satellite.js)
+         ================================================================= -->
+    <section class="section section--deep section--grid c1" id="centauri-1" aria-labelledby="c1-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">03 — Flagship mission</p>
+          <h2 id="c1-title">CENTAURI-1</h2>
+          <p class="lead">
+            A mission concept for deep-space probes with edge AI on board. Minutes or hours from Earth, with a
+            trickle of bandwidth, a probe can't wait for instructions — so CENTAURI-1 carries an ARM CPU and an NPU
+            that let it look, decide and protect itself on its own.
+          </p>
+          <p class="meta-strip mono"><span>Mission ID · CNT-01</span><span>Phase · Concept</span><span class="ok">◉ Edge AI on board</span></p>
+        </header>
+
+        <div class="sat-layout" id="satellite">
+          <!-- Exploded spacecraft. Parts slide out of the bus when the section
+               scrolls into view; hover/tap a part (or use the buttons) for details. -->
+          <figure class="sat-figure reveal">
+            <svg class="sat" viewBox="0 0 640 500" role="img" aria-labelledby="sat-svg-title">
+              <title id="sat-svg-title">Exploded view of the CENTAURI-1 spacecraft and its six subsystems</title>
+              <defs>
+                <pattern id="cells" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#14223d"/>
+                  <path d="M12 0V12M0 12H12" stroke="#b9964b" stroke-opacity=".45" stroke-width="1"/>
+                </pattern>
+                <pattern id="mli" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <path d="M0 0V6" stroke="#eef5fd" stroke-opacity=".07" stroke-width="2"/>
+                </pattern>
+              </defs>
+
+              <!-- Leader lines (fade in once exploded) -->
+              <g class="sat__leaders" aria-hidden="true">
+                <path data-leader="ttc" d="M320 210V140"/>
+                <path data-leader="eps" d="M270 260H222M370 260H418"/>
+                <path data-leader="obc" d="M370 220L440 180"/>
+                <path data-leader="thermal" d="M270 220L200 175"/>
+                <path data-leader="adcs" d="M270 300L200 360"/>
+                <path data-leader="payload" d="M370 300L440 360"/>
+              </g>
+
+              <!-- Bus (structure) -->
+              <g class="sat__bus">
+                <rect x="270" y="210" width="100" height="100" rx="5" fill="#1a2640"/>
+                <rect x="270" y="210" width="100" height="100" rx="5" fill="url(#mli)" stroke="#eef5fd" stroke-opacity=".55"/>
+                <path d="M282 222h76v76h-76z" fill="none" stroke="#b9964b" stroke-opacity=".4" stroke-dasharray="2 4"/>
+                <text x="320" y="264" class="sat__bus-label">BUS</text>
+              </g>
+
+              <!-- TT&C — high-gain antenna -->
+              <g class="part" data-part="ttc" style="--ax:0px;--ay:62px">
+                <rect class="part__hit" x="250" y="40" width="140" height="105"/>
+                <path class="part__fill" d="M258 112Q320 160 382 112Q320 134 258 112Z"/>
+                <path class="part__line" d="M268 118L320 66L372 118M320 66V136"/>
+                <rect class="part__accent" x="314" y="58" width="12" height="10" rx="2"/>
+                <text class="part__label" x="320" y="40" text-anchor="middle">01 · TT&amp;C</text>
+              </g>
+
+              <!-- EPS — solar arrays (two wings) -->
+              <g class="part" data-part="eps" style="--ax:0px;--ay:0px" data-split>
+                <rect class="part__hit" x="30" y="226" width="200" height="68"/>
+                <rect class="part__hit" x="410" y="226" width="200" height="68"/>
+                <g class="part__wing part__wing--l">
+                  <rect x="40" y="236" width="168" height="48" rx="2" fill="url(#cells)" class="part__panel"/>
+                  <path class="part__line" d="M208 260H222"/>
+                </g>
+                <g class="part__wing part__wing--r">
+                  <rect x="432" y="236" width="168" height="48" rx="2" fill="url(#cells)" class="part__panel"/>
+                  <path class="part__line" d="M418 260H432"/>
+                </g>
+                <text class="part__label" x="40" y="222">02 · EPS</text>
+              </g>
+
+              <!-- OBC + NPU — computer board -->
+              <g class="part" data-part="obc" style="--ax:-120px;--ay:70px">
+                <rect class="part__hit" x="430" y="96" width="160" height="104"/>
+                <rect class="part__fill" x="440" y="110" width="140" height="80" rx="4"/>
+                <path class="part__line" d="M452 190v8M464 190v8M476 190v8M488 190v8M500 190v8M512 190v8M524 190v8M536 190v8M548 190v8M560 190v8"/>
+                <rect class="part__chip" x="454" y="124" width="40" height="40" rx="3"/>
+                <rect class="part__chip part__chip--npu" x="506" y="124" width="40" height="40" rx="3"/>
+                <rect class="part__chip" x="556" y="124" width="14" height="22" rx="2"/>
+                <rect class="part__chip" x="556" y="152" width="14" height="22" rx="2"/>
+                <text class="part__chip-label" x="474" y="148">ARM</text>
+                <text class="part__chip-label part__chip-label--npu" x="526" y="148">NPU</text>
+                <path class="part__trace" d="M494 144h12M546 135h10M546 160h10M474 164v14h52v-14"/>
+                <text class="part__label" x="440" y="92">03 · OBC + NPU</text>
+              </g>
+
+              <!-- Thermal — radiator panel -->
+              <g class="part" data-part="thermal" style="--ax:110px;--ay:80px">
+                <rect class="part__hit" x="64" y="88" width="150" height="104"/>
+                <rect class="part__fill" x="74" y="112" width="126" height="70" rx="3"/>
+                <path class="part__line" d="M90 120v54M104 120v54M118 120v54M132 120v54M146 120v54M160 120v54M174 120v54M188 120v54"/>
+                <path class="part__accent-line" d="M80 104q8 -8 16 0t16 0t16 0"/>
+                <text class="part__label" x="74" y="100" text-anchor="start" dy="-6">04 · THERMAL</text>
+              </g>
+
+              <!-- ADCS — reaction wheels + star tracker -->
+              <g class="part" data-part="adcs" style="--ax:100px;--ay:-80px">
+                <rect class="part__hit" x="64" y="330" width="160" height="120"/>
+                <circle class="part__fill" cx="104" cy="380" r="22"/>
+                <circle class="part__fill" cx="158" cy="380" r="22"/>
+                <circle class="part__fill" cx="131" cy="424" r="22"/>
+                <path class="part__line" d="M104 366v28M90 380h28M158 366v28M144 380h28M131 410v28M117 424h28"/>
+                <path class="part__fill" d="M190 418l18 -26h14l-6 26z"/>
+                <circle class="part__accent" cx="212" cy="390" r="4"/>
+                <text class="part__label" x="64" y="470">05 · ADCS</text>
+              </g>
+
+              <!-- Payload — gamma-ray detector -->
+              <g class="part" data-part="payload" style="--ax:-100px;--ay:-80px">
+                <rect class="part__hit" x="420" y="330" width="170" height="120"/>
+                <path class="part__fill" d="M440 370v50a40 12 0 0 0 80 0v-50"/>
+                <ellipse class="part__fill" cx="480" cy="370" rx="40" ry="12"/>
+                <ellipse class="part__crystal" cx="480" cy="370" rx="26" ry="7"/>
+                <path class="part__line" d="M520 390h28M520 404h40M520 418h22"/>
+                <use class="part__star" href="#sym-star" x="548" y="352" width="22" height="22"/>
+                <text class="part__label" x="440" y="470">06 · PAYLOAD</text>
+              </g>
+            </svg>
+            <figcaption class="mono sat-figure__cap">Fig. 1 — CENTAURI-1, exploded view (concept, not to scale)</figcaption>
+          </figure>
+
+          <div class="sat-panel">
+            <div class="sat-tabs" role="group" aria-label="Spacecraft subsystems">
+              <button type="button" class="sat-tab" data-part="obc" aria-pressed="true">OBC + NPU</button>
+              <button type="button" class="sat-tab" data-part="ttc" aria-pressed="false">TT&amp;C</button>
+              <button type="button" class="sat-tab" data-part="eps" aria-pressed="false">EPS</button>
+              <button type="button" class="sat-tab" data-part="adcs" aria-pressed="false">ADCS</button>
+              <button type="button" class="sat-tab" data-part="payload" aria-pressed="false">Payload</button>
+              <button type="button" class="sat-tab" data-part="thermal" aria-pressed="false">Thermal</button>
+            </div>
+
+            <!-- One card per subsystem; JS shows the active one (all visible without JS) -->
+            <div class="sat-cards" aria-live="polite">
+              <article class="sat-card card card--ticks is-active" data-part="obc">
+                <span class="card__label mono">03 · On-board computer</span>
+                <h3>OBC + NPU</h3>
+                <p>An ARM CPU paired with a neural processing unit. Commercial-grade silicon — far more capable than traditional rad-hard processors — protected against radiation in software by SOft. It runs the science triage and the anomaly-detection models.</p>
+                <p class="sat-card__tags"><span class="tag">ARM CPU</span><span class="tag">NPU</span><span class="tag">COTS + SW shield</span></p>
+              </article>
+              <article class="sat-card card card--ticks" data-part="ttc">
+                <span class="card__label mono">01 · Telemetry, tracking &amp; command</span>
+                <h3>TT&amp;C</h3>
+                <p>The radio link with Earth. At deep-space data rates every bit counts, so it downlinks what the AI has selected instead of raw data — and receives new AI models of a few kilobytes each.</p>
+                <p class="sat-card__tags"><span class="tag tag--signal">Uplink · models</span><span class="tag tag--signal">Downlink · triaged science</span></p>
+              </article>
+              <article class="sat-card card card--ticks" data-part="eps">
+                <span class="card__label mono">02 · Electrical power system</span>
+                <h3>EPS</h3>
+                <p>Solar arrays, battery and power distribution. Power is the scarcest resource on board: SOft's energy-aware scheduler runs inference only when the power budget allows it.</p>
+                <p class="sat-card__tags"><span class="tag">Solar arrays</span><span class="tag">Energy-aware AI</span></p>
+              </article>
+              <article class="sat-card card card--ticks" data-part="adcs">
+                <span class="card__label mono">05 · Attitude determination &amp; control</span>
+                <h3>ADCS</h3>
+                <p>Star tracker and reaction wheels keep the antenna pointed at Earth and the instrument on target. It lives in SOft's critical partition: whatever the AI does, attitude control keeps running.</p>
+                <p class="sat-card__tags"><span class="tag">Star tracker</span><span class="tag">Reaction wheels</span><span class="tag">Critical partition</span></p>
+              </article>
+              <article class="sat-card card card--ticks" data-part="payload">
+                <span class="card__label mono">06 · Science payload</span>
+                <h3>Payload</h3>
+                <p>A science instrument — for example a gamma-ray detector. The on-board AI detects and classifies transient events such as gamma-ray bursts, and only the events that matter are sent home.</p>
+                <p class="sat-card__tags"><span class="tag">Gamma-ray detector</span><span class="tag">On-board triage</span></p>
+              </article>
+              <article class="sat-card card card--ticks" data-part="thermal">
+                <span class="card__label mono">04 · Thermal control</span>
+                <h3>Thermal</h3>
+                <p>Radiators, heaters and insulation keep the electronics within limits. Temperatures are a key input to anomaly detection: slow drifts are flagged long before they become failures.</p>
+                <p class="sat-card__tags"><span class="tag">Radiators</span><span class="tag">Housekeeping telemetry</span></p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- What the on-board AI does -->
+        <ol class="card-grid card-grid--3 c1-caps" role="list">
+          <li class="card reveal" style="--i:0">
+            <span class="card__label mono">AI · 01</span>
+            <h3>On-board science triage</h3>
+            <p>Detects and classifies transient events — such as gamma-ray bursts — directly on board, and downlinks only what matters instead of raw data.</p>
+          </li>
+          <li class="card reveal" style="--i:1">
+            <span class="card__label mono">AI · 02</span>
+            <h3>Autonomous FDIR</h3>
+            <p>Anomaly detection on housekeeping telemetry predicts failures before they happen: fault detection, isolation and recovery without waiting for Earth.</p>
+          </li>
+          <li class="card reveal" style="--i:2">
+            <span class="card__label mono">AI · 03</span>
+            <h3>Models that travel light</h3>
+            <p>Updated AI models are uplinked from Earth, a few kilobytes each — with versioning and safe rollback if a new model misbehaves.</p>
+          </li>
+        </ol>
+
+        <aside class="heritage reveal" aria-label="Heritage">
+          <span class="heritage__label mono">Heritage</span>
+          <p>
+            The founders' research on <strong>machine-learning anomaly detection on NASA Fermi GBM data</strong>
+            (gamma-ray bursts) is the first prototype of CENTAURI-1's on-board triage.
+            <!-- TODO: link to the thesis / paper / repository on the Fermi GBM work -->
+            <span class="placeholder">Paper link coming soon</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <svg class="orbit-divider" data-orbit viewBox="0 0 800 70" aria-hidden="true" focusable="false">
+      <path class="orbit-path" d="M10 8 Q400 110 790 8"/>
+      <g class="orbit-sat"><use href="#sym-sat" x="-11" y="-11" width="22" height="22"/></g>
+    </svg>
+
+    <!-- =================================================================
+         04 · SOft — mixed-criticality spacecraft OS (pure CSS animation)
+         ================================================================= -->
+    <section class="section soft" id="soft" aria-labelledby="soft-title">
+      <div class="container split">
+        <div>
+          <header class="reveal">
+            <p class="eyebrow">04 — Flight software</p>
+            <div class="product-mark">
+              <svg aria-hidden="true"><use href="#sym-soft"/></svg>
+              <h2 id="soft-title" class="product-mark__title">SOft<span class="tip">
+                  <button type="button" class="tip__btn" aria-describedby="soft-pun" aria-label="Why the name SOft?">?</button>
+                  <span class="tip__body" role="tooltip" id="soft-pun"><strong>SO</strong> = <em>Sistema Operativo</em>, Italian for “operating system” — plus <strong>soft</strong>ware. An OS that's also the soft part of the spacecraft.</span>
+                </span></h2>
+            </div>
+            <p class="lead">
+              A mixed-criticality operating system for spacecraft. It lets modern AI run on the same
+              commercial hardware as the flight software — without ever putting the spacecraft at risk.
+            </p>
+          </header>
+
+          <ul class="soft-features" role="list">
+            <li class="reveal" style="--i:0">
+              <h3><span class="star" aria-hidden="true"></span>Hypervisor isolation</h3>
+              <p>The critical partition (real-time OS: attitude control, FDIR, power) is isolated from the AI partition (NPU inference). If the AI crashes, the spacecraft survives.</p>
+            </li>
+            <li class="reveal" style="--i:1">
+              <h3><span class="star" aria-hidden="true"></span>Delay-tolerant by design</h3>
+              <p>Native delay-tolerant networking (DTN / Bundle Protocol): data is stored and forwarded across links that come and go for hours.</p>
+            </li>
+            <li class="reveal" style="--i:2">
+              <h3><span class="star" aria-hidden="true"></span>Energy-aware scheduling</h3>
+              <p>Inference runs only when the power budget allows it. Science waits for the sunlight; the spacecraft never does.</p>
+            </li>
+            <li class="reveal" style="--i:3">
+              <h3><span class="star" aria-hidden="true"></span>Software radiation shield</h3>
+              <p>For COTS hardware: weight checksums, redundant inference and confidence monitoring catch the bit-flips that radiation leaves behind.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Layered architecture, bottom-up: hardware → hypervisor → partitions → apps.
+             Loop: the AI partition faults and restarts while the critical side stays nominal. -->
+        <figure class="stack reveal" data-pause-offscreen aria-labelledby="stack-cap">
+          <div class="stack__row stack__apps">
+            <div class="stack__apps-col">
+              <span class="chip">ADCS</span><span class="chip">FDIR</span><span class="chip">EPS mgmt</span>
+            </div>
+            <div class="stack__apps-col">
+              <span class="chip chip--ai">Science triage</span><span class="chip chip--ai">Anomaly det.</span><span class="chip chip--ai">Model mgr</span>
+            </div>
+            <span class="stack__tag mono">Apps</span>
+          </div>
+
+          <div class="stack__row stack__parts">
+            <div class="partition partition--crit">
+              <span class="partition__name mono">Critical partition</span>
+              <strong>Real-time OS</strong>
+              <svg class="heartbeat" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h38l6-9 7 18 6-13 4 4h59"/></svg>
+              <span class="status status--ok mono">◉ Nominal</span>
+            </div>
+            <div class="partition partition--ai">
+              <span class="partition__name mono">AI partition</span>
+              <strong>NPU inference</strong>
+              <span class="ai-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="status status--cycle mono" aria-hidden="true">
+                <span class="s-run">◉ Running</span><span class="s-fault">✕ Fault</span><span class="s-boot">↻ Restarting</span>
+              </span>
+            </div>
+            <span class="stack__tag mono">Partitions</span>
+          </div>
+
+          <div class="stack__row stack__hyp">
+            <strong>Hypervisor</strong>
+            <span class="mono">Spatial + temporal isolation · DTN bundle agent · energy scheduler</span>
+            <span class="stack__tag mono">Kernel</span>
+            <i class="bundle" aria-hidden="true"></i>
+          </div>
+
+          <div class="stack__row stack__hw">
+            <span class="hw">ARM CPU</span><span class="hw hw--npu">NPU</span><span class="hw">Memory</span><span class="hw">Radio</span>
+            <span class="stack__tag mono">Hardware</span>
+          </div>
+
+          <figcaption id="stack-cap" class="stack__cap mono">
+            Fig. 2 — SOft architecture. When the AI partition faults, it restarts; attitude, FDIR and power never notice.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         05 · TeamBRO — on-device office assistant (js/teambro-wave.js)
+         ================================================================= -->
+    <section class="section section--deep teambro" id="teambro" aria-labelledby="teambro-title">
+      <div class="container split split--reverse">
+        <div>
+          <header class="reveal">
+            <p class="eyebrow">05 — Down to Earth</p>
+            <div class="product-mark">
+              <svg aria-hidden="true"><use href="#sym-teambro"/></svg>
+              <h2 id="teambro-title" class="product-mark__title">Team<em>BRO</em></h2>
+            </div>
+            <p class="lead">
+              An AI assistant that lives in the office. It knows who's talking, remembers what you discussed
+              last time, and quietly takes care of the small stuff.
+            </p>
+          </header>
+
+          <ul class="star-list tb-features" role="list">
+            <li class="reveal" style="--i:0"><strong>Knows who's speaking.</strong> Speaker identification recognises each person from their voice — no badges, no logins.</li>
+            <li class="reveal" style="--i:1"><strong>Remembers the conversation.</strong> It keeps the thread with each person and picks up where you left off.</li>
+            <li class="reveal" style="--i:2"><strong>Handles the daily stuff.</strong> Reminders, meeting notes, to-dos and quick answers.</li>
+          </ul>
+
+          <aside class="privacy card card--ticks reveal">
+            <span class="card__label mono">◉ On-device · privacy-first</span>
+            <p>
+              Voices and memories are processed <strong>on the device itself</strong>, not shipped to someone else's cloud.
+              It's the same edge-AI philosophy as CENTAURI-1: if a probe a light-day away can think without a server,
+              so can the assistant on your desk.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Simulated demo: three speakers in a loop; the waveform takes each speaker's colour -->
+        <figure class="tb-demo reveal" id="teambro-wave" aria-labelledby="tb-cap">
+          <div class="tb-demo__bar mono">
+            <span><svg width="16" height="16" aria-hidden="true"><use href="#sym-teambro"/></svg> TeamBRO</span>
+            <span class="tb-demo__live">● Simulated demo</span>
+          </div>
+
+          <div class="tb-speaker" data-tb-speaker style="--spk: var(--gold-300)">
+            <span class="tb-speaker__dot" aria-hidden="true"></span>
+            <span class="tb-speaker__name">Giulia</span>
+            <span class="tb-speaker__conf mono">Voice ID · <span data-tb-conf>0.96</span></span>
+          </div>
+
+          <canvas class="tb-wave" aria-hidden="true"></canvas>
+
+          <div class="tb-bubbles" data-tb-bubbles>
+            <p class="bubble bubble--user" data-tb-user>“Hey TeamBRO, where were we with the supplier email?”</p>
+            <div class="bubble bubble--bro" data-tb-bro>
+              <span class="bubble__memory mono" data-tb-memory>Remembered · Tue 16:40 · “revised quote”</span>
+              <p data-tb-reply>Hi Giulia — on Tuesday you asked me to remind you about the revised quote. A draft is ready for you to review.</p>
+            </div>
+          </div>
+
+          <div class="tb-legend" role="group" aria-label="Choose a simulated speaker">
+            <button type="button" class="tb-legend__btn" data-speaker="0" aria-pressed="true" style="--spk: var(--gold-300)">Giulia</button>
+            <button type="button" class="tb-legend__btn" data-speaker="1" aria-pressed="false" style="--spk: var(--cyan-300)">Marco</button>
+            <button type="button" class="tb-legend__btn" data-speaker="2" aria-pressed="false" style="--spk: var(--star-100)">Sara</button>
+          </div>
+          <figcaption id="tb-cap" class="mono tb-demo__cap">Fig. 3 — Simulated conversation. Names and dialogue are illustrative.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <svg class="orbit-divider" data-orbit viewBox="0 0 800 70" aria-hidden="true" focusable="false">
+      <path class="orbit-path" d="M10 62 Q400 -40 790 62"/>
+      <use class="orbit-star" href="#sym-star" x="392" y="46" width="16" height="16"/>
+      <g class="orbit-sat"><use href="#sym-sat" x="-11" y="-11" width="22" height="22"/></g>
+    </svg>
+
+    <!-- =================================================================
+         06 · GROUND SEGMENT — mission operations (CSS tracking animation)
+         ================================================================= -->
+    <section class="section section--grid ground" id="ground" aria-labelledby="ground-title">
+      <div class="container split">
+        <div>
+          <header class="reveal">
+            <p class="eyebrow">06 — Ground segment</p>
+            <h2 id="ground-title">Mission control, built for the long wait.</h2>
+            <p class="lead">
+              Every deep-space mission starts and ends on the ground. The ground segment finds the probe in the sky,
+              keeps the link alive across hours of delay, and makes sure every bundle of data gets home.
+            </p>
+            <p class="meta-strip mono"><span>Area lead · Maurizio Camposeo</span><span class="ok">◉ GS-01 · Tracking</span></p>
+          </header>
+
+          <ul class="ground-list" role="list">
+            <li class="reveal" style="--i:0">
+              <span class="ground-list__id mono">TT&amp;C</span>
+              <div><h3>Telemetry, tracking &amp; command</h3><p>Ranging, Doppler and commanding: knowing where the probe is, how it's doing, and telling it what to do next — knowing the answer arrives hours later.</p></div>
+            </li>
+            <li class="reveal" style="--i:1">
+              <span class="ground-list__id mono">DTN</span>
+              <div><h3>Delay-tolerant networking</h3><p>Store-and-forward bundles with custody transfer across links that open and close. The same Bundle Protocol SOft speaks on board.</p></div>
+            </li>
+            <li class="reveal" style="--i:2">
+              <span class="ground-list__id mono">MCC</span>
+              <div><h3>Mission control</h3><p>Operations planning, AI-model uplinks with versioning and rollback, review of what the probe decided on its own. Humans set the goals; the spacecraft executes.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="ground-fig reveal" data-pause-offscreen>
+          <svg class="tracker" viewBox="0 0 600 420" role="img" aria-labelledby="tracker-title">
+            <title id="tracker-title">A ground-station dish tracking a probe as it crosses the sky</title>
+            <!-- Sky -->
+            <g class="tracker__stars" fill="#eef5fd">
+              <circle cx="60" cy="60" r="1.2"/><circle cx="140" cy="130" r="0.9"/><circle cx="210" cy="40" r="1.4"/>
+              <circle cx="420" cy="70" r="1"/><circle cx="520" cy="140" r="1.3"/><circle cx="560" cy="40" r="0.8"/>
+              <circle cx="330" cy="24" r="1"/><circle cx="90" cy="220" r="0.9"/><circle cx="500" cy="230" r="1"/>
+              <use href="#sym-star" x="460" y="100" width="14" height="14"/><use href="#sym-star" x="110" y="80" width="10" height="10"/>
+            </g>
+            <!-- Pass track: dotted arc centred on the dish pivot -->
+            <path class="tracker__pass" d="M93.3 204.8A220 220 0 0 1 506.7 204.8"/>
+            <path class="tracker__elev" d="M300 280m-130 0a130 130 0 0 1 260 0"/>
+            <text class="tracker__label" x="66" y="232">AOS</text>
+            <text class="tracker__label" x="506" y="232">LOS</text>
+
+            <!-- Everything that tracks rotates around the pivot (300, 280) -->
+            <g class="tracker__sweep">
+              <path class="tracker__beam" d="M300 238V84"/>
+              <path class="tracker__beam tracker__beam--down" d="M304 84V238"/>
+              <g transform="translate(300 60) rotate(-30)"><use href="#sym-sat" x="-14" y="-14" width="28" height="28" class="tracker__probe"/></g>
+              <circle class="tracker__ping" cx="300" cy="60" r="18"/>
+            </g>
+            <!-- Dish (rotates with the same keyframes) -->
+            <g class="tracker__dish">
+              <path class="tracker__bowl" d="M244 266Q300 318 356 266Q300 290 244 266Z"/>
+              <path class="tracker__strut" d="M254 270L300 236L346 270"/>
+              <rect class="tracker__feed" x="295" y="230" width="10" height="9" rx="2"/>
+            </g>
+            <!-- Fixed mount + ground -->
+            <path class="tracker__mount" d="M286 282h28l10 50h-48z M268 332h64v6h-64z"/>
+            <circle class="tracker__pivot" cx="300" cy="280" r="5"/>
+            <path class="tracker__ground" d="M0 338H600"/>
+            <path class="tracker__ground tracker__ground--hatch" d="M20 350h40M90 350h60M190 350h30M380 350h50M470 350h70M250 362h100"/>
+            <text class="tracker__hud" x="20" y="400">GS-01 · TRACKING PRB-01 · X-BAND</text>
+            <text class="tracker__hud tracker__hud--ok" x="580" y="400" text-anchor="end">DTN · CUSTODY OK</text>
+          </svg>
+          <figcaption class="mono ground-fig__cap">Fig. 4 — Ground station tracking a pass (illustrative)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         07 · ROADMAP — trajectory with launch windows
+         ================================================================= -->
+    <section class="section section--deep roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">07 — Roadmap</p>
+          <h2 id="roadmap-title">The trajectory so far.</h2>
+          <p class="lead">From a thesis on gamma-ray bursts to an engineering model of a probe — one launch window at a time.</p>
+        </header>
+
+        <div class="trajectory">
+          <svg class="trajectory__path" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 96C200 96 260 30 480 40S820 100 1000 52 1150 20 1200 18"/>
+          </svg>
+          <ol class="windows" role="list">
+            <li class="window is-heritage reveal" style="--i:0">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window 01 · Heritage</span>
+              <h3>Research</h3>
+              <p>Thesis work: machine-learning anomaly detection on NASA Fermi GBM data (gamma-ray bursts).</p>
+              <!-- TODO: launch window / date for phase 01 -->
+              <span class="placeholder">Window: TBD</span>
+            </li>
+            <li class="window reveal" style="--i:1">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window 02</span>
+              <h3>Desktop prototype</h3>
+              <p>An ARM + MCU dev board running the on-board AI on simulated spacecraft telemetry.</p>
+              <!-- TODO: launch window / date for phase 02 -->
+              <span class="placeholder">Window: TBD</span>
+            </li>
+            <li class="window reveal" style="--i:2">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window 03</span>
+              <h3>SOft alpha</h3>
+              <p>Hypervisor with isolated critical and AI partitions, DTN and energy-aware scheduling on real hardware.</p>
+              <!-- TODO: launch window / date for phase 03 -->
+              <span class="placeholder">Window: TBD</span>
+            </li>
+            <li class="window reveal" style="--i:3">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window 04</span>
+              <h3>TeamBRO pilot</h3>
+              <p>First deployment of the on-device assistant — in our own office.</p>
+              <!-- TODO: launch window / date for phase 04 -->
+              <span class="placeholder">Window: TBD</span>
+            </li>
+            <li class="window reveal" style="--i:4">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window 05</span>
+              <h3>CENTAURI&#8209;1 engineering model</h3>
+              <p>The flight-representative model of the probe's avionics, running SOft and the on-board AI end to end.</p>
+              <!-- TODO: launch window / date for phase 05 -->
+              <span class="placeholder">Window: TBD</span>
+            </li>
+            <li class="window is-locked reveal" style="--i:5">
+              <span class="window__dot" aria-hidden="true"></span>
+              <span class="window__id mono">Window ??</span>
+              <h3>Next mission</h3>
+              <p>Classified 😉</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         08 · THE CREW — founders + open seats
+         ================================================================= -->
+    <section class="section section--grid team" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow">08 — The crew</p>
+          <h2 id="team-title">Three stars, one orbit.</h2>
+          <p class="lead">Like Alpha Centauri A, B and Proxima: three founders with complementary trajectories — space systems, flight software and ground operations.</p>
+        </header>
+
+        <ul class="crew" role="list">
+          <!-- TODO: replace each SVG avatar with a WebP photo, e.g.
+               <picture><img src="assets/img/team/giovanni.webp" width="320" height="320" alt="Giovanni Pio Martello" loading="lazy" decoding="async"></picture> -->
+          <li class="crew-card card reveal" style="--i:0">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><text x="60" y="68">GPM</text><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+            </div>
+            <h3>Giovanni Pio Martello</h3>
+            <p class="crew-card__role mono">Co-Founder &amp; Technical CEO</p>
+            <p class="crew-card__title">Space Systems Engineer</p>
+            <!-- TODO: refine bio (2 lines) -->
+            <p class="crew-card__bio">Systems view across every subsystem, on-board AI and the mission concept. Thinks in interfaces, budgets and failure modes.</p>
+            <ul class="crew-card__links" role="list">
+              <!-- TODO: real LinkedIn / GitHub URLs -->
+              <li><a href="#" aria-label="Giovanni Pio Martello on LinkedIn (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-linkedin"/></svg></a></li>
+              <li><a href="#" aria-label="Giovanni Pio Martello on GitHub (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-github"/></svg></a></li>
+            </ul>
+          </li>
+          <li class="crew-card card reveal" style="--i:1">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><text x="60" y="68">DDS</text><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+            </div>
+            <h3>Daniele Di Spirito</h3>
+            <p class="crew-card__role mono">Co-Founder &amp; CTO</p>
+            <p class="crew-card__title">Flight Software Engineer</p>
+            <!-- TODO: refine bio (2 lines) -->
+            <p class="crew-card__bio">Flight software, SOft and edge AI. Makes intelligent software safe to run on constrained, radiation-exposed hardware.</p>
+            <ul class="crew-card__links" role="list">
+              <!-- TODO: real LinkedIn / GitHub URLs -->
+              <li><a href="#" aria-label="Daniele Di Spirito on LinkedIn (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-linkedin"/></svg></a></li>
+              <li><a href="#" aria-label="Daniele Di Spirito on GitHub (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-github"/></svg></a></li>
+            </ul>
+          </li>
+          <li class="crew-card card reveal" style="--i:2">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><text x="60" y="68">MC</text><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+            </div>
+            <h3>Maurizio Camposeo</h3>
+            <p class="crew-card__role mono">Co-Founder &amp; VP of Engineering</p>
+            <p class="crew-card__title">Ground Segment &amp; Mission Operations Engineer</p>
+            <!-- TODO: refine bio (2 lines) -->
+            <p class="crew-card__bio">Ground segment, operations and TT&amp;C. Makes sure that when a probe calls home, someone is listening.</p>
+            <ul class="crew-card__links" role="list">
+              <!-- TODO: real LinkedIn / GitHub URLs -->
+              <li><a href="#" aria-label="Maurizio Camposeo on LinkedIn (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-linkedin"/></svg></a></li>
+              <li><a href="#" aria-label="Maurizio Camposeo on GitHub (link coming soon)"><svg width="18" height="18" aria-hidden="true"><use href="#ico-github"/></svg></a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- TODO: confirm whether to keep the "Future crew" block -->
+        <div class="future-crew">
+          <h3 class="future-crew__title mono">Future crew · open seats</h3>
+          <ul class="card-grid card-grid--4" role="list">
+            <li class="seat card card--dashed reveal" style="--i:0"><span class="seat__tag mono">Open seat</span><h4>Lead Avionics &amp; Hardware</h4></li>
+            <li class="seat card card--dashed reveal" style="--i:1"><span class="seat__tag mono">Open seat</span><h4>Lead Flight Software &amp; Edge AI</h4></li>
+            <li class="seat card card--dashed reveal" style="--i:2"><span class="seat__tag mono">Open seat</span><h4>COO / Program Manager</h4></li>
+            <li class="seat card card--dashed reveal" style="--i:3"><span class="seat__tag mono">Open seat</span><h4>CBO / Business Development</h4></li>
+          </ul>
+          <p class="future-crew__cta">Want one of these seats? <a class="link" href="#contact" data-topic="careers">Get in touch</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         09 · REFERENCES — placeholders only, real content to come
+         ================================================================= -->
+    <section class="section section--deep references" id="references" aria-labelledby="refs-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">09 — References</p>
+          <h2 id="refs-title">Background &amp; collaborations.</h2>
+          <p class="lead">Where our work comes from: universities, research and the projects behind it.</p>
+        </header>
+        <!-- TODO: real references (university, research, collaborations, projects).
+             Do not add names or logos until confirmed. -->
+        <ul class="card-grid card-grid--3" role="list">
+          <li class="ref card card--dashed reveal" style="--i:0">
+            <span class="card__label mono">University &amp; research</span>
+            <p class="placeholder">Coming soon</p>
+          </li>
+          <li class="ref card card--dashed reveal" style="--i:1">
+            <span class="card__label mono">Collaborations</span>
+            <p class="placeholder">Coming soon</p>
+          </li>
+          <li class="ref card card--dashed reveal" style="--i:2">
+            <span class="card__label mono">Projects &amp; publications</span>
+            <p class="placeholder">Coming soon</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         10 · CONTACT — form → contact.php (js/contact.js enhances it)
+         ================================================================= -->
+    <section class="section section--grid contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <header class="reveal">
+          <p class="eyebrow">10 — Contact</p>
+          <h2 id="contact-title">Open a channel.</h2>
+          <p class="lead">Partnerships, careers, press, or just curiosity about deep-space AI — send us a message and one of the founders will read it.</p>
+          <dl class="contact__meta mono">
+            <div><dt>Location</dt><dd>Bari · Padova, Italy</dd></div>
+            <div><dt>Link</dt><dd class="ok">◉ Uplink open</dd></div>
+            <!-- TODO: add a public contact email if wanted -->
+            <div><dt>Email</dt><dd><span class="placeholder">Coming soon</span></dd></div>
+          </dl>
+        </header>
+
+        <form class="contact-form card card--ticks reveal" id="contact-form" action="contact.php" method="post" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-name">Name <span class="req">*</span></label>
+              <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-err">
+              <p class="field__error" id="cf-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email <span class="req">*</span></label>
+              <input class="input" id="cf-email" name="email" type="email" autocomplete="email" required maxlength="190" aria-describedby="cf-email-err">
+              <p class="field__error" id="cf-email-err"></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-org">Organization</label>
+              <input class="input" id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="150">
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="cf-topic">Topic <span class="req">*</span></label>
+              <select class="input" id="cf-topic" name="topic" required aria-describedby="cf-topic-err">
+                <option value="partnership">Partnership</option>
+                <option value="careers">Careers</option>
+                <option value="press">Press</option>
+                <option value="other" selected>Other</option>
+              </select>
+              <p class="field__error" id="cf-topic-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message <span class="req">*</span></label>
+            <textarea class="input" id="cf-message" name="message" required minlength="10" maxlength="5000" aria-describedby="cf-message-err"></textarea>
+            <p class="field__error" id="cf-message-err"></p>
+          </div>
+
+          <!-- Anti-bot: honeypot (humans never see it) + CSRF token filled by contact.js -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="csrf_token" value="">
+
+          <div class="form-foot">
+            <button class="btn btn--primary" type="submit">
+              <span data-label>Transmit message</span>
+              <svg class="btn__arrow" width="18" height="18" aria-hidden="true"><use href="#ico-arrow"/></svg>
+            </button>
+            <p class="form-note">We only use your details to reply to you.</p>
+          </div>
+          <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="assets/logos/centaurinet-wordmark-320.webp" srcset="assets/logos/centaurinet-wordmark-320.webp 320w, assets/logos/centaurinet-wordmark-640.webp 640w"
+               sizes="142px" width="320" height="99" alt="CentauriNET" loading="lazy" decoding="async">
+          <p>We build the intelligence that lets machines decide for themselves where no human can stay in the loop — from deep space to the desk next to yours.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Navigate</h2>
+          <ul class="site-footer__links" role="list">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#network">Network</a></li>
+            <li><a href="#centauri-1">CENTAURI-1</a></li>
+            <li><a href="#soft">SOft</a></li>
+            <li><a href="#teambro">TeamBRO</a></li>
+            <li><a href="#ground">Ground</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#references">References</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Ground control</h2>
+          <p>Made in Italy <span aria-label="Italy">🇮🇹</span> · Bari · Padova</p>
+          <p class="mono mission-clock" aria-live="off"><span class="dot" aria-hidden="true"></span>MET <span data-utc-full>----.--.-- --:--:-- UTC</span></p>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© <span data-year>2026</span> <span class="brand">Centauri<sub>NET</sub></span>. All rights reserved.</p>
+        <p class="mono">Ad astra, at the edge.</p>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

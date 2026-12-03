@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Components: buttons, cards, orbit divider, tooltips, tags, placeholders,
+   reveal-on-scroll, form controls
+   ========================================================================== */
+
+/* ---- Buttons --------------------------------------------------------------- */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--star-100);
+  --btn-border: var(--line-strong);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur);
+}
+.btn:hover { --btn-border: var(--gold-300); box-shadow: var(--glow-gold); }
+.btn--primary {
+  --btn-bg: var(--gold-500);
+  --btn-fg: var(--navy-900);   /* 6.8:1 */
+  --btn-border: var(--gold-500);
+}
+.btn--primary:hover { --btn-bg: var(--gold-300); --btn-border: var(--gold-300); }
+.btn--sm { min-height: 2.5rem; padding: 0 var(--space-4); }
+.btn .star { width: 0.7em; height: 0.7em; }
+.btn__arrow { transition: transform var(--dur) var(--ease-out); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
+.btn[disabled], .btn[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+
+/* ---- Cards ------------------------------------------------------------------ */
+.card {
+  position: relative;
+  padding: var(--space-6);
+  background: linear-gradient(180deg, rgb(26 38 64 / 0.9), rgb(26 38 64 / 0.55));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur), transform var(--dur) var(--ease-out);
+}
+.card:hover { border-color: var(--line); }
+.card h3 { margin-bottom: var(--space-3); }
+.card p { color: var(--muted); }
+.card__label { display: block; color: var(--gold-300); margin-bottom: var(--space-4); }
+.card__icon { width: 2.5rem; height: 2.5rem; color: var(--gold-500); margin-bottom: var(--space-5); }
+
+/* Corner ticks — a "viewfinder" mission-control touch */
+.card--ticks::before, .card--ticks::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--gold-500);
+  opacity: 0.7;
+}
+.card--ticks::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; border-top-left-radius: var(--radius-lg); }
+.card--ticks::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; border-bottom-right-radius: var(--radius-lg); }
+
+/* Dashed "not yet" card — open seats, locked node, placeholders */
+.card--dashed {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+
+.card-grid { display: grid; gap: var(--space-5); }
+@media (min-width: 48em) { .card-grid--2, .card-grid--4 { grid-template-columns: repeat(2, 1fr); } .card-grid--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .card-grid--3 { grid-template-columns: repeat(3, 1fr); } .card-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- Tags / status pills ---------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag--signal { color: var(--cyan-300); border-color: rgb(127 227 255 / 0.3); }
+.tag--muted { color: var(--muted); border-color: var(--line-soft); }
+.tag .live {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 8px currentColor;
+}
+
+/* ---- Placeholder text for content still to come ---------------------------- */
+.placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.placeholder::before { content: "◌"; letter-spacing: 0; }
+
+/* ---- Orbit divider -----------------------------------------------------------
+   A dotted gold arc with a small satellite moving along it (animated in main.js) */
+.orbit-divider {
+  display: block;
+  width: min(100% - 2 * var(--gutter), 52rem);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  color: var(--gold-500);
+}
+.orbit-divider .orbit-path { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 1 6; stroke-linecap: round; opacity: 0.75; vector-effect: non-scaling-stroke; }
+.orbit-divider .orbit-sat { color: var(--gold-500); }
+.orbit-divider .orbit-star { fill: var(--star-100); }
+
+/* ---- Tooltip (footnote-style, keyboard + touch accessible) ------------------ */
+.tip { position: relative; display: inline-flex; vertical-align: super; }
+.tip__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: 0.15em;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+.tip__body {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: var(--z-card);
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: var(--space-3) var(--space-4);
+  background: var(--navy-900);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--star-100);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  transform: translate(-50%, 4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-fast), transform var(--dur-fast), visibility 0s linear var(--dur-fast);
+}
+.tip:hover .tip__body,
+.tip__btn:focus-visible + .tip__body,
+.tip.is-open .tip__body {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity var(--dur-fast), transform var(--dur-fast);
+}
+
+/* ---- Reveal on scroll (class toggled by main.js) ---------------------------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Pause CSS animations in sections that are off-screen (main.js toggles) */
+.is-paused, .is-paused * { animation-play-state: paused !important; }
+
+/* ---- Product mark (SOft / TeamBRO logo lockups) ------------------------------ */
+.product-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.product-mark svg { width: 3.5rem; height: 3.5rem; flex: none; }
+.product-mark__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.product-mark__name em { font-style: normal; color: var(--gold-500); }
+
+/* ---- Form controls --------------------------------------------------------- */
+.field { display: grid; gap: var(--space-2); }
+.field label, .field legend {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+.field .req { color: var(--muted); }
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  background: rgb(10 17 32 / 0.6);
+  border: 1px solid var(--navy-600);
+  border-radius: var(--radius);
+  color: var(--star-100);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.input::placeholder { color: rgb(142 154 181 / 0.75); }
+.input:hover { border-color: var(--line-strong); }
+.input:focus-visible { outline: none; border-color: var(--gold-300); box-shadow: 0 0 0 3px rgb(214 184 115 / 0.25); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+textarea.input { min-height: 9rem; resize: vertical; line-height: var(--lh-body); }
+select.input {
+  appearance: none;
+  padding-right: var(--space-7);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold-300) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--gold-300) 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select.input option { background: var(--navy-900); }
+.field__error { min-height: 1.25em; color: var(--danger); font-size: var(--fs-sm); }

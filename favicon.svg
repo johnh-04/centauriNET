@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- CentauriNET emblem simplified for small sizes: gold orbital "C" + the big four-pointed star.
+       Light browser UI: navy tile. Dark browser UI: no tile, the mark sits on the dark tab. -->
+  <style>
+    .tile { fill: #0E1C36; }
+    @media (prefers-color-scheme: dark) { .tile { fill: none; } }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <path d="M46.1 15.1A22 22 0 1 0 48.9 46.1" fill="none" stroke="#B9964B" stroke-width="4.5" stroke-linecap="round"/>
+  <path fill="#EEF5FD" transform="translate(17 19) scale(1.1)" d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/>
+</svg>

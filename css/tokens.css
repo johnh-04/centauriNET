@@ -1,0 +1,131 @@
+/* ==========================================================================
+   CentauriNET — design tokens
+   Every colour, type size, spacing step and motion value lives here.
+   Colours sampled from the logo files in assets/logos/src/.
+   ========================================================================== */
+
+/* ---- Self-hosted variable fonts (latin subset, WOFF2) ------------------- */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Palette ----------------------------------------------------------
+     Contrast (WCAG) against navy-800 / navy-700:
+       star-100 15.4 / 13.7   gold-300 8.9 / 7.9   muted 6.0 / 5.3
+       gold-500  6.1 / 5.4    cyan-300 11.6 / 10.3
+     All pass AA; by convention gold-500 is still kept to headings, lines
+     and graphics, and small text uses gold-300 or star-100.            */
+  --navy-900: #0a1120;   /* deepest background, darker sections          */
+  --navy-800: #0e1c36;   /* main background — measured from the logo JPEGs
+                            (#0E1C36), so raster edges blend seamlessly   */
+  --navy-700: #1a2640;   /* cards / surfaces                             */
+  --navy-600: #24324f;   /* raised surface, borders on hover             */
+  --gold-500: #b9964b;   /* logo gold: orbits, lines, icons, NET         */
+  --gold-300: #d6b873;   /* light gold: small text, hover states         */
+  --star-100: #eef5fd;   /* logo white: text and stars                   */
+  --cyan-300: #7fe3ff;   /* signals / data links ONLY — use sparingly    */
+  --muted:    #8e9ab5;   /* secondary text                               */
+  --danger:   #ff8a8a;   /* form errors (8.4:1 on navy-800)              */
+
+  /* Translucent helpers derived from the palette */
+  --line:        rgb(185 150 75 / 0.28);   /* thin gold hairline          */
+  --line-strong: rgb(185 150 75 / 0.6);
+  --line-soft:   rgb(238 245 253 / 0.08);  /* neutral divider             */
+  --grid-line:   rgb(238 245 253 / 0.035); /* technical background grid   */
+  --glass:       rgb(14 28 54 / 0.72);     /* navbar after scroll         */
+  --glow-gold:   0 0 24px rgb(185 150 75 / 0.25);
+  --glow-cyan:   0 0 18px rgb(127 227 255 / 0.35);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Fluid type scale: 360px → 1440px viewport */
+  --fs-xs:   0.75rem;                                        /* 12  mono labels */
+  --fs-sm:   0.875rem;                                       /* 14              */
+  --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);       /* 16 → 17         */
+  --fs-lg:   clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);    /* 18 → 21         */
+  --fs-xl:   clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);      /* 22 → 28         */
+  --fs-2xl:  clamp(1.75rem, 1.46rem + 1.3vw, 2.625rem);      /* 28 → 42         */
+  --fs-3xl:  clamp(2.25rem, 1.7rem + 2.5vw, 4rem);           /* 36 → 64         */
+  --fs-hero: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);           /* 40 → 84         */
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.3;
+  --lh-body:  1.65;
+  --tracking-wide:  0.14em;  /* mono labels, eyebrows */
+  --tracking-ultra: 0.32em;  /* echoes the wide ENTAURI wordmark */
+
+  /* ---- Spacing (4px base) ---------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-pad: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --container: 76rem;          /* 1216px content width */
+  --container-narrow: 46rem;   /* long-form text       */
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --nav-h: 4.5rem;
+
+  /* ---- Shape ------------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius:    10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --stroke: 1px;               /* the brand is drawn in hairlines */
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur:      320ms;
+  --dur-slow: 720ms;
+  --orbit-period: 14s;         /* satellite travelling along gold orbits */
+
+  /* ---- Layers ------------------------------------------------------------ */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-card: 10;
+  --z-nav: 100;
+  --z-overlay: 200;
+
+  color-scheme: dark;
+}
+
+/* Reduced motion: collapse durations so CSS transitions become instant.
+   JS modules additionally check matchMedia and render still frames. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
