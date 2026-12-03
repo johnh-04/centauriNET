@@ -205,6 +205,7 @@
 }
 @media (min-width: 48em) { .mission__statement { grid-template-columns: auto 1fr; gap: var(--space-8); } }
 .mission__emblem img { width: clamp(140px, 18vw, 220px); }
+@media (max-width: 47.99em) { .mission__emblem { justify-self: center; } }   /* phones: centred above the statement */
 .mission__quote p {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);

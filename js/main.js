@@ -13,8 +13,11 @@ import { visibleLoop } from './utils.js';
 function initNav() {
   const nav = document.getElementById('site-nav');
   const toggle = nav.querySelector('.nav-toggle');
-  const menu = document.getElementById('site-menu');
-  const logo = nav.querySelector('.site-nav__logo');
+  const overlay = document.getElementById('mobile-menu');
+  const closeBtn = overlay.querySelector('.mobile-menu__close');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeDefault = themeMeta?.getAttribute('content');
+  const MENU_THEME = '#0A1120';   // --navy-900
   const mobile = window.matchMedia('(max-width: 71.99em)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -22,8 +25,7 @@ function initNav() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* Scroll lock that holds on iOS Safari: overflow:hidden alone doesn't stop the
-     page from scrolling there, so pin <body> at the current offset instead. */
+  /* Scroll lock that holds on iOS Safari: pin <body> at the current offset. */
   let savedY = 0;
   const lockScroll = () => {
     savedY = window.scrollY;
@@ -35,39 +37,48 @@ function initNav() {
     window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
   };
 
-  // Everything outside the header (main, footer, skip link…) becomes inert while open
-  const background = () => [...document.body.children].filter((el) => el !== nav && el.tagName !== 'SCRIPT');
-  const focusables = () => [toggle, ...menu.querySelectorAll('a[href], button:not([disabled])')];
+  // Everything except the overlay (header, main, footer, skip link…) is inert while open
+  const background = () => [...document.body.children].filter((el) => el !== overlay && el.tagName !== 'SCRIPT');
+  const focusables = () => [...overlay.querySelectorAll('a[href], button:not([disabled])')];
 
   let open = false;
+  let hideTimer = 0;
   const setOpen = (next, { restoreFocus = true } = {}) => {
     if (next === open) return;
     open = next;
-    nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.classList.toggle('menu-open', open);
+    themeMeta?.setAttribute('content', open ? MENU_THEME : themeDefault);
     background().forEach((el) => { el.inert = open; });
-    logo.inert = open;
+    clearTimeout(hideTimer);
     if (open) {
       lockScroll();
-      menu.scrollTop = 0;
-      requestAnimationFrame(() => menu.querySelector('a')?.focus({ preventScroll: true }));
+      overlay.hidden = false;
+      overlay.scrollTop = 0;
+      void overlay.offsetWidth;                 // commit display before starting the fade
+      overlay.classList.add('is-open');
+      requestAnimationFrame(() => overlay.querySelector('.mobile-menu__links a')?.focus({ preventScroll: true }));
     } else {
+      overlay.classList.remove('is-open');
       unlockScroll();
+      const hide = () => { if (!open) overlay.hidden = true; };
+      if (reduced.matches) hide(); else hideTimer = setTimeout(hide, 260);
       if (restoreFocus) toggle.focus({ preventScroll: true });
     }
   };
 
-  toggle.addEventListener('click', () => setOpen(!open));
+  toggle.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
 
-  // Menu link: close (restoring the scroll position), then glide to the section
-  menu.addEventListener('click', (e) => {
+  // Menu link (or the logo): close, restoring the scroll position, then glide to the section
+  overlay.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link || !open) return;
     const target = document.getElementById(link.hash.slice(1));
-    if (!target) { setOpen(false); return; }
     e.preventDefault();
     setOpen(false, { restoreFocus: false });
+    if (!target) return;
     // scrollIntoView honours html { scroll-padding-top } (header height + safe area + 16px)
     // and tracks the target even if layout above it shifts during the animation.
     target.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
@@ -81,8 +92,7 @@ function initNav() {
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
     if (e.key === 'Tab') {
-      // Focus trap, handled entirely here: Safari's default Tab skips links, so
-      // relying on native order would let focus escape the menu.
+      // Focus trap, handled entirely here: Safari's default Tab skips links
       e.preventDefault();
       const items = focusables();
       const i = items.indexOf(document.activeElement);
@@ -94,15 +104,17 @@ function initNav() {
   // Rotating a tablet / resizing to desktop width closes the overlay
   mobile.addEventListener('change', (e) => { if (!e.matches) setOpen(false, { restoreFocus: false }); });
 
-  // Highlight the link of the section currently in view
-  const links = new Map(
-    [...nav.querySelectorAll('.site-nav__links a')].map((a) => [a.hash.slice(1), a])
-  );
+  // Highlight the link of the section currently in view (header + overlay menus)
+  const links = new Map();
+  document.querySelectorAll('.site-nav__links a, .mobile-menu__links a').forEach((a) => {
+    const id = a.hash.slice(1);
+    links.set(id, [...(links.get(id) || []), a]);
+  });
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      links.forEach((list) => list.forEach((a) => a.removeAttribute('aria-current')));
+      links.get(entry.target.id)?.forEach((a) => a.setAttribute('aria-current', 'true'));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
