@@ -51,7 +51,7 @@
   --line-strong: rgb(185 150 75 / 0.6);
   --line-soft:   rgb(238 245 253 / 0.08);  /* neutral divider             */
   --grid-line:   rgb(238 245 253 / 0.035); /* technical background grid   */
-  --glass:       rgb(14 28 54 / 0.72);     /* navbar after scroll         */
+  --glass:       rgb(14 28 54 / 0.72);     /* navbar after scroll (desktop; phones use an opaque bar, see layout.css) */
   --glow-gold:   0 0 24px rgb(185 150 75 / 0.25);
   --glow-cyan:   0 0 18px rgb(127 227 255 / 0.35);
 

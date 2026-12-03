@@ -65,16 +65,26 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-nav);
-  height: var(--nav-h);
-  transition: background-color var(--dur), border-color var(--dur), backdrop-filter var(--dur);
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: background-color var(--dur), border-color var(--dur);
   border-bottom: 1px solid transparent;
 }
-.site-nav.is-scrolled,
-.site-nav.is-open {
+.site-nav.is-scrolled {
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: var(--line-soft);
+}
+/* Phones: clean opaque navy bar, plain blur, no saturate(). With a translucent
+   background the full-width gold CTA and the gold headline scrolling underneath
+   showed through behind the logo as a blurred gold blob in iOS Safari. */
+@media (max-width: 47.99em) {
+  .site-nav.is-scrolled {
+    background: var(--navy-800);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
 }
 .site-nav__inner {
   height: 100%;
@@ -164,39 +174,81 @@
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translate(-50%, -6px) rotate(-45deg); }
 
+/* Mobile menu: full-screen, opaque, blocking overlay.
+   It is a child of the header (whose stacking context has z-index --z-nav) with
+   z-index -1, so it paints over the whole page but under the logo and the toggle.
+   While open the header drops its backdrop-filter: a filter on an ancestor would
+   make it the containing block of this position:fixed overlay (the old bottom gap). */
 @media (max-width: 71.99em) {
   .nav-toggle { display: block; }
+  .site-nav.is-open {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
   .site-nav__menu {
     position: fixed;
-    inset: var(--nav-h) 0 auto;
-    max-height: calc(100dvh - var(--nav-h));
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    /* lvh = the viewport with the iOS toolbars collapsed: the overlay also covers
+       the strip under Safari's translucent bottom bar and the home indicator. */
+    height: 100vh;
+    height: 100lvh;
     overflow-y: auto;
-    padding: var(--space-5) var(--gutter) var(--space-7);
-    background: rgb(10 17 32 / 0.97);
-    border-bottom: 1px solid var(--line-soft);
-    transform: translateY(-0.75rem);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding:
+      calc(var(--nav-h) + env(safe-area-inset-top, 0px) + var(--space-4))
+      max(var(--gutter), env(safe-area-inset-right, 0px))
+      calc(var(--space-7) + env(safe-area-inset-bottom, 0px))
+      max(var(--gutter), env(safe-area-inset-left, 0px));
+    background:
+      radial-gradient(1px 1px at 14% 18%, rgb(238 245 253 / 0.35), transparent),
+      radial-gradient(1px 1px at 78% 9%, rgb(238 245 253 / 0.25), transparent),
+      radial-gradient(1.5px 1.5px at 88% 46%, rgb(238 245 253 / 0.3), transparent),
+      radial-gradient(1px 1px at 32% 72%, rgb(238 245 253 / 0.2), transparent),
+      radial-gradient(1px 1px at 62% 88%, rgb(238 245 253 / 0.25), transparent),
+      var(--navy-900);
     opacity: 0;
     visibility: hidden;
-    transition: transform var(--dur) var(--ease-out), opacity var(--dur), visibility 0s linear var(--dur);
+    transition: opacity var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+  }
+  /* When the visible viewport is smaller than lvh (toolbars shown), keep the last
+     link reachable above the toolbar. */
+  @supports (height: 100dvh) {
+    .site-nav__menu { padding-bottom: calc(var(--space-7) + env(safe-area-inset-bottom, 0px) + 100lvh - 100dvh); }
+  }
+  .site-nav__menu > * {
+    transform: translateY(-0.75rem);
+    transition: transform var(--dur) var(--ease-out);
   }
   .site-nav.is-open .site-nav__menu {
-    transform: none;
     opacity: 1;
     visibility: visible;
-    transition: transform var(--dur) var(--ease-out), opacity var(--dur);
+    transition: opacity var(--dur) var(--ease-out);
   }
-  .site-nav__links { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav.is-open .site-nav__menu > * { transform: none; }
+
+  .site-nav__links { flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--line-soft); }
   .site-nav__links li { border-bottom: 1px solid var(--line-soft); }
   .site-nav__links a {
     display: flex;
     justify-content: space-between;
-    padding: var(--space-4) 0;
+    min-height: 3.5rem;
+    align-items: center;
+    padding: var(--space-3) 0;
     font-size: var(--fs-lg);
     color: var(--star-100);
   }
   .site-nav__links a::after, .site-nav__links a::before { display: none; }
   .site-nav__links a > .mono { color: var(--muted); align-self: center; }
   .site-nav__cta { margin: var(--space-5) 0 0; }
+}
+@media (max-width: 71.99em) and (prefers-reduced-motion: reduce) {
+  .site-nav__menu, .site-nav__menu > * { transition: none; transform: none; }
 }
 @media (min-width: 72em) {
   .site-nav__menu { display: flex; align-items: center; gap: var(--space-5); }

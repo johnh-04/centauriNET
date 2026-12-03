@@ -14,21 +14,85 @@ function initNav() {
   const nav = document.getElementById('site-nav');
   const toggle = nav.querySelector('.nav-toggle');
   const menu = document.getElementById('site-menu');
+  const logo = nav.querySelector('.site-nav__logo');
+  const mobile = window.matchMedia('(max-width: 71.99em)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const setOpen = (open) => {
+  /* Scroll lock that holds on iOS Safari: overflow:hidden alone doesn't stop the
+     page from scrolling there, so pin <body> at the current offset instead. */
+  let savedY = 0;
+  const lockScroll = () => {
+    savedY = window.scrollY;
+    Object.assign(document.body.style, { position: 'fixed', top: `-${savedY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' });
+  };
+  const unlockScroll = () => {
+    Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '', overflow: '' });
+    // 'instant' bypasses html { scroll-behavior: smooth }: we're putting the page back, not animating
+    window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
+  };
+
+  // Everything outside the header (main, footer, skip link…) becomes inert while open
+  const background = () => [...document.body.children].filter((el) => el !== nav && el.tagName !== 'SCRIPT');
+  const focusables = () => [toggle, ...menu.querySelectorAll('a[href], button:not([disabled])')];
+
+  let open = false;
+  const setOpen = (next, { restoreFocus = true } = {}) => {
+    if (next === open) return;
+    open = next;
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    background().forEach((el) => { el.inert = open; });
+    logo.inert = open;
+    if (open) {
+      lockScroll();
+      menu.scrollTop = 0;
+      requestAnimationFrame(() => menu.querySelector('a')?.focus({ preventScroll: true }));
+    } else {
+      unlockScroll();
+      if (restoreFocus) toggle.focus({ preventScroll: true });
+    }
   };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+
+  toggle.addEventListener('click', () => setOpen(!open));
+
+  // Menu link: close (restoring the scroll position), then glide to the section
+  menu.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || !open) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) { setOpen(false); return; }
+    e.preventDefault();
+    setOpen(false, { restoreFocus: false });
+    // scrollIntoView honours html { scroll-padding-top } (header height + safe area + 16px)
+    // and tracks the target even if layout above it shifts during the animation.
+    target.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
+    history.pushState(null, '', link.hash);
+    // Move focus to the section for keyboard / screen-reader users, without a jump
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+    if (e.key === 'Tab') {
+      // Focus trap, handled entirely here: Safari's default Tab skips links, so
+      // relying on native order would let focus escape the menu.
+      e.preventDefault();
+      const items = focusables();
+      const i = items.indexOf(document.activeElement);
+      const next = i === -1 ? 0 : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
+    }
+  });
+
+  // Rotating a tablet / resizing to desktop width closes the overlay
+  mobile.addEventListener('change', (e) => { if (!e.matches) setOpen(false, { restoreFocus: false }); });
 
   // Highlight the link of the section currently in view
   const links = new Map(

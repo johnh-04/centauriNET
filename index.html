@@ -183,7 +183,11 @@
          HERO — The Deep Space Network (canvas in js/hero-canvas.js)
          ================================================================= -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <!-- Scene: full-bleed behind the text on desktop; its own zone below the CTAs on phones.
+           hero-canvas.js lays the scene out from this box's real size. -->
+      <div class="hero__scene" aria-hidden="true">
+        <canvas class="hero__canvas" id="hero-canvas"></canvas>
+      </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
       <div class="container hero__content">

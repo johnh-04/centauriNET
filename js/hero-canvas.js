@@ -51,18 +51,21 @@ const LAYOUTS = {
       { id: 'VOYAGER-CLASS',       sub: 'OWLT ≈ 24 H',    at: [0.80, 0.13], speed: 0.65 },
     ],
   },
+  /* Phones: the canvas fills only the scene area under the CTAs (see .hero__scene),
+     so the whole box is free for the scene. Earth + dish bottom-left, outer
+     Solar System toward the top-right; labels sit right of each probe or flip left. */
   narrow: {
-    sun: [-1.2, 1.35],
-    earth: { at: [0.02, 1.0], r: 0.34 },
+    sun: [-0.95, 1.3],
+    earth: { at: [0.05, 1.1], r: 0.38 },
     planets: [
-      { name: 'MARS',    at: [0.48, 0.86], r: 0.018, color: '#b8735a' },
-      { name: 'JUPITER', at: [0.80, 0.70], r: 0.045, color: '#c9ac7c', bands: true },
-      { name: 'SATURN',  at: [0.98, 0.52], r: 0.03, color: '#d8c48e', ring: true },
+      { name: 'MARS',    at: [0.44, 0.78], r: 0.022, color: '#b8735a' },
+      { name: 'JUPITER', at: [0.78, 0.42], r: 0.05,  color: '#c9ac7c', bands: true },
+      { name: 'SATURN',  at: [0.90, 0.22], r: 0.034, color: '#d8c48e', ring: true },
     ],
     probes: [
-      { id: 'CENTAURI-1 · CHIRON', sub: 'AI TRIAGE · ON', at: [0.58, 0.74], speed: 1.0 },
-      { id: 'DEEP-SPACE PROBE',    sub: 'OWLT ≈ 45 MIN',  at: [0.86, 0.86], speed: 0.8 },
-      { id: 'VOYAGER-CLASS',       sub: 'OWLT ≈ 24 H',    at: [0.70, 0.58], speed: 0.65 },
+      { id: 'CENTAURI-1 · CHIRON', sub: 'AI TRIAGE · ON', at: [0.40, 0.56], speed: 1.0 },
+      { id: 'DEEP-SPACE PROBE',    sub: 'OWLT ≈ 45 MIN',  at: [0.90, 0.68], speed: 0.8 },
+      { id: 'VOYAGER-CLASS',       sub: 'OWLT ≈ 24 H',    at: [0.48, 0.20], speed: 0.65 },
     ],
   },
 };
@@ -408,8 +411,8 @@ export function initHeroCanvas(canvas) {
     ctx.fill();
     ctx.restore();
 
-    // Label: ID in light gold, status in muted
-    if (W >= 560) {
+    // Label: ID in light gold, status in muted (phones too: the scene has its own area there)
+    if (W >= 320) {
       const idFont = '500 11px "JetBrains Mono", ui-monospace, monospace';
       const subFont = '400 10px "JetBrains Mono", ui-monospace, monospace';
       ctx.font = idFont;
@@ -438,7 +441,18 @@ export function initHeroCanvas(canvas) {
   const loop = visibleLoop(canvas, (t) => draw(t), still);
   if (prefersReducedMotion()) still();
 
-  window.addEventListener('resize', debounce(() => { build(); if (prefersReducedMotion()) still(); }, 120));
+  // Rebuild only when the canvas box really changes size (not on every iOS toolbar resize)
+  let lastSize = `${Math.round(W)}x${Math.round(H)}`;
+  const rebuild = debounce(() => {
+    const r = canvas.getBoundingClientRect();
+    const size = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (size === lastSize) return;
+    build();
+    lastSize = `${Math.round(W)}x${Math.round(H)}`;
+    if (prefersReducedMotion()) still();
+  }, 120);
+  if ('ResizeObserver' in window) new ResizeObserver(rebuild).observe(canvas);
+  else window.addEventListener('resize', rebuild);
   // Redraw the still frame once fonts arrive so labels use JetBrains Mono
   document.fonts?.ready.then(() => { if (prefersReducedMotion()) still(); });
 

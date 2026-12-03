@@ -23,10 +23,14 @@
     radial-gradient(ellipse 120% 90% at 0% 100%, #142a4f 0%, transparent 55%),
     linear-gradient(180deg, var(--navy-900), var(--navy-800));
 }
-.hero__canvas {
+.hero__scene {
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+.hero__canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -94,14 +98,57 @@
 @media (min-width: 48em) {
   .hero__scroll { display: inline-flex; }
 }
+/* Phones: two stacked zones — text + CTAs first, then a dedicated scene area.
+   The canvas lives only inside .hero__scene, so Earth, the dish and the probes
+   can never be drawn under the copy. svh keeps the layout stable when the
+   iOS Safari toolbar collapses/expands. */
 @media (max-width: 47.99em) {
-  .hero__hud { justify-content: flex-start; padding-right: 0; }
-  /* On phones the scene sits behind the text; push the copy toward the top */
-  .hero { align-items: start; padding-top: calc(var(--nav-h) + var(--space-8)); }
-  .hero__scrim {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;   /* the desktop grid centres items; the scene needs full width */
+    min-height: 100svh;
+    /* Flat navy-900 (the canvas's top colour) so the text zone and the scene meet without a seam */
     background:
-      linear-gradient(180deg, rgb(10 17 32 / 0.85) 0%, rgb(10 17 32 / 0.55) 55%, transparent 80%),
-      linear-gradient(180deg, transparent 80%, var(--navy-800) 100%);
+      radial-gradient(1px 1px at 12% 22%, var(--star-100), transparent),
+      radial-gradient(1px 1px at 72% 14%, var(--star-100), transparent),
+      radial-gradient(1px 1px at 44% 48%, var(--star-100), transparent),
+      var(--navy-900);
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + var(--space-7));
+    padding-bottom: 0;
+  }
+  .hero__content { order: 1; position: relative; }
+  /* Subtle dark pool behind the copy so CSS stars never reduce legibility */
+  .hero__content::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--space-6)) calc(-1 * var(--gutter));
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 85% 75% at 35% 50%, rgb(10 17 32 / 0.8) 0%, rgb(10 17 32 / 0.45) 60%, transparent 100%);
+  }
+  .hero__scrim { display: none; }
+  .hero__ctas { flex-direction: column; gap: var(--space-3); }
+  .hero__ctas .btn { width: 100%; justify-content: center; }
+
+  .hero__hud {
+    order: 2;
+    position: static;
+    justify-content: flex-start;
+    padding-right: 0;
+    margin-top: var(--space-7);
+    gap: var(--space-1) var(--space-5);
+  }
+  .hero__scene {
+    order: 3;
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    flex: 1 0 auto;
+    min-height: clamp(17rem, 50svh, 28rem);
+    /* Fade the top edge into the hero background */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 12%);
   }
 }
 
@@ -988,3 +1035,16 @@
 .form-status.is-error { border-color: rgb(255 138 138 / 0.5); background: rgb(255 138 138 / 0.06); color: var(--star-100); }
 .form-status.is-error::before { content: "✕"; color: var(--danger); }
 .contact-form.is-sent .btn { pointer-events: none; }
+
+/* ==========================================================================
+   Touch targets ≥ 44px on touch screens and phones (desktop with a mouse unchanged)
+   ========================================================================== */
+@media (pointer: coarse), (max-width: 47.99em) {
+  .sat-tab, .tb-legend__btn { min-height: 2.75rem; }
+  .crew-card__links a { width: 2.75rem; height: 2.75rem; }
+  /* The "Why SOft?" dot stays small visually; an invisible ring enlarges the hit area */
+  .tip__btn { position: relative; }
+  .tip__btn::before { content: ""; position: absolute; inset: -0.75rem; border-radius: 50%; }
+  .site-footer__links { row-gap: 0; }
+  .site-footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+}

@@ -45,7 +45,25 @@ export function initTeambroWave(root) {
     memory: root.querySelector('[data-tb-memory]'),
     reply: root.querySelector('[data-tb-reply]'),
     btns: [...root.querySelectorAll('.tb-legend__btn')],
+    bubbles: root.querySelector('[data-tb-bubbles]'),
   };
+
+  /* Reserve the height of the longest exchange, so switching speaker (different
+     text lengths → different line counts) never shifts the page below. */
+  function reserveHeight() {
+    const box = el.bubbles;
+    const saved = [el.user.textContent, el.memory.textContent, el.reply.textContent];
+    box.style.minHeight = '';
+    let max = 0;
+    for (const s of SPEAKERS) {
+      el.user.textContent = s.user; el.memory.textContent = s.memory; el.reply.textContent = s.reply;
+      max = Math.max(max, box.offsetHeight);
+    }
+    [el.user.textContent, el.memory.textContent, el.reply.textContent] = saved;
+    box.style.minHeight = `${Math.ceil(max)}px`;
+  }
+  reserveHeight();
+  document.fonts?.ready.then(reserveHeight);
 
   let W = 0, H = 0;
   let current = -1;
@@ -137,5 +155,5 @@ export function initTeambroWave(root) {
   show(0, 'reply');
   visibleLoop(root, frame, still);
   if (prefersReducedMotion()) still();
-  window.addEventListener('resize', debounce(() => { resize(); if (prefersReducedMotion()) still(); }, 150));
+  window.addEventListener('resize', debounce(() => { resize(); reserveHeight(); if (prefersReducedMotion()) still(); }, 150));
 }

@@ -9,7 +9,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + var(--space-4));
+  scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + var(--space-4));
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -21,6 +21,7 @@ html {
 }
 body {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--navy-800);
   color: var(--star-100);
   font-family: var(--font-body);
