@@ -116,6 +116,8 @@ robots.txt  sitemap.xml
 # Transparent WebP logos from the alpha masters
 cwebp -q 88 -alpha_q 90 -m 6 -resize 512 512 assets/logos/src/centaurinet-emblem-alpha.png -o assets/logos/centaurinet-emblem-512.webp
 cwebp -q 88 -alpha_q 90 -m 6 -resize 640 0  assets/logos/src/centaurinet-wordmark-alpha.png -o assets/logos/centaurinet-wordmark-640.webp
-# Team photos (when available): square, ~640px, WebP
-cwebp -q 82 -resize 640 640 photo.jpg -o assets/img/team/name.webp
+# Team photos: crop square on the face (strip EXIF/GPS), then 240px + 2x WebP
+magick photo.jpg -auto-orient -gravity center -crop 1400x1400+0+0 +repage -strip /tmp/name.png
+cwebp -q 82 -m 6 -resize 240 240 /tmp/name.png -o assets/img/team/name-240.webp
+cwebp -q 80 -m 6 -resize 480 480 /tmp/name.png -o assets/img/team/name-480.webp
 ```

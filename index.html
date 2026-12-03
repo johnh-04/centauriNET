@@ -908,11 +908,14 @@
         </header>
 
         <ul class="crew" role="list">
-          <!-- TODO: replace each SVG avatar with a WebP photo, e.g.
-               <picture><img src="assets/img/team/giovanni.webp" width="320" height="320" alt="Giovanni Pio Martello" loading="lazy" decoding="async"></picture> -->
+          <!-- Photos: square WebP in assets/img/team/ (240px + 2x), shown inside the avatar disc.
+               Alt is empty because the name follows in the <h3>. TODO: photo for Maurizio (still initials). -->
           <li class="crew-card card reveal" style="--i:0">
-            <div class="avatar" aria-hidden="true">
-              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><text x="60" y="68">GPM</text><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+            <div class="avatar avatar--photo" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+              <img class="avatar__img" src="assets/img/team/giovanni-240.webp"
+                   srcset="assets/img/team/giovanni-240.webp 240w, assets/img/team/giovanni-480.webp 480w"
+                   sizes="92px" width="240" height="240" alt="" loading="lazy" decoding="async">
             </div>
             <h3>Giovanni Pio Martello</h3>
             <p class="crew-card__role mono">Co-Founder &amp; Technical CEO</p>
@@ -925,8 +928,11 @@
             </ul>
           </li>
           <li class="crew-card card reveal" style="--i:1">
-            <div class="avatar" aria-hidden="true">
-              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><text x="60" y="68">DDS</text><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+            <div class="avatar avatar--photo" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
+              <img class="avatar__img" src="assets/img/team/daniele-240.webp"
+                   srcset="assets/img/team/daniele-240.webp 240w, assets/img/team/daniele-400.webp 400w"
+                   sizes="92px" width="240" height="240" alt="" loading="lazy" decoding="async">
             </div>
             <h3>Daniele Di Spirito</h3>
             <p class="crew-card__role mono">Co-Founder &amp; CTO</p>
