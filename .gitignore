@@ -1,6 +1,10 @@
 # Contact-form secrets (copy config.example.php → config.php)
 config.php
 
+# Runtime data of the contact form (rate-limit counters, error log)
+storage/*
+!storage/.htaccess
+
 # OS / editor
 .DS_Store
 Thumbs.db

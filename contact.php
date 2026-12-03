@@ -10,13 +10,27 @@
  *   - timestamp: the token's issue time must be ≥ min_seconds and ≤ max_token_age ago
  *   - honeypot field "website": if filled, we pretend success and drop the message
  *   - per-session cooldown between messages
- *   - strict server-side validation; header-injection-safe mail()
+ *   - per-IP rate limit (rate_limit_max per rate_limit_window), file-based, in private storage
+ *   - strict server-side validation
+ *
+ * Delivery: authenticated SMTP via PHPMailer (vendored in vendor/phpmailer, no Composer).
+ * Errors go to <storage_dir>/logs/contact.log; visitors only ever see a generic message.
  *
  * No-JS fallback: a POST without a valid token gets an HTML page with the
  * message pre-filled and a fresh token, asking the visitor to confirm once.
  */
 
 declare(strict_types=1);
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception as MailException;
+
+require __DIR__ . '/vendor/phpmailer/src/Exception.php';
+require __DIR__ . '/vendor/phpmailer/src/PHPMailer.php';
+require __DIR__ . '/vendor/phpmailer/src/SMTP.php';
+
+// Never print PHP warnings (paths, hosts) into a response
+ini_set('display_errors', '0');
 
 /* ---- Session (hardened cookie) ------------------------------------------- */
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -39,6 +53,7 @@ header('Cache-Control: no-store');
 $configFile = __DIR__ . '/config.php';
 $config = is_file($configFile) ? require $configFile : null;
 $cfg = fn(string $k, $default = null) => is_array($config) && array_key_exists($k, $config) ? $config[$k] : $default;
+$STORAGE = rtrim((string) $cfg('storage_dir', __DIR__ . '/storage'), '/');
 
 $TOPICS = [
     'partnership' => 'Partnership',
@@ -87,6 +102,76 @@ function clean(string $s, bool $multiline = false): string
 function len(string $s): int
 {
     return function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : strlen($s);
+}
+
+/** Create a private folder under storage if needed; returns its path or null. */
+function storage_path(string $sub): ?string
+{
+    global $STORAGE;
+    $dir = $STORAGE . '/' . $sub;
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
+        return null;
+    }
+    return is_writable($dir) ? $dir : null;
+}
+
+/** Append one line to the private error log (falls back to PHP's error_log). Never echoed. */
+function log_error(string $msg): void
+{
+    $msg = str_replace(["\r", "\n"], ' ', $msg);
+    $line = gmdate('Y-m-d\TH:i:s\Z') . ' ' . $msg . "\n";
+    $dir = storage_path('logs');
+    if ($dir === null || @file_put_contents($dir . '/contact.log', $line, FILE_APPEND | LOCK_EX) === false) {
+        error_log('[contact.php] ' . $msg);
+    }
+}
+
+/** Visitor IP, hashed so raw addresses are never stored on disk. */
+function client_key(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    return hash('sha256', 'cnet-rl|' . $ip);
+}
+
+/**
+ * File-based sliding-window rate limit, one small JSON file per (hashed) IP.
+ *   $record = false → only check;  true → check and, if allowed, count this submission.
+ * Returns the seconds to wait (0 = allowed). Fails open (allows) if storage is unusable,
+ * logging the problem, so a permissions mistake never silently kills the form.
+ */
+function rate_limit(int $max, int $window, bool $record): int
+{
+    $dir = storage_path('ratelimit');
+    if ($dir === null) {
+        log_error('rate limit storage not writable; limit not enforced');
+        return 0;
+    }
+    $now = time();
+    $fh = @fopen($dir . '/' . client_key() . '.json', 'c+');
+    if (!$fh) {
+        log_error('cannot open rate limit file; limit not enforced');
+        return 0;
+    }
+    flock($fh, LOCK_EX);
+    $hits = json_decode((string) stream_get_contents($fh), true);
+    $hits = array_values(array_filter(is_array($hits) ? $hits : [], fn($t) => is_int($t) && $t > $now - $window));
+    $wait = count($hits) >= $max ? max(1, min($hits) + $window - $now) : 0;
+    if ($wait === 0 && $record) {
+        $hits[] = $now;
+    }
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($hits));
+    flock($fh, LOCK_UN);
+    fclose($fh);
+
+    // Occasional clean-up of counters idle for longer than the window
+    if (random_int(1, 50) === 1) {
+        foreach (glob($dir . '/*.json') ?: [] as $f) {
+            if (@filemtime($f) < $now - $window) @unlink($f);
+        }
+    }
+    return $wait;
 }
 
 /** Minimal HTML page in the site's style for the no-JS path. */
@@ -200,6 +285,17 @@ if ($last && time() - $last < $cooldown) {
           : html_page(429, 'Please wait', '<p class="lead">' . e($msg) . '</p><p><a class="link" href="./#contact">Back to the site</a></p>');
 }
 
+/* ---- Rate limit (per IP) -------------------------------------------------- */
+$rlMax    = (int) $cfg('rate_limit_max', 5);
+$rlWindow = (int) $cfg('rate_limit_window', 3600);
+if (($wait = rate_limit($rlMax, $rlWindow, false)) > 0) {
+    $mins = (int) ceil($wait / 60);
+    $msg = "Too many messages from your network. Please try again in about {$mins} minute" . ($mins === 1 ? '' : 's') . '.';
+    header('Retry-After: ' . $wait);
+    $json ? json_out(429, ['ok' => false, 'message' => $msg])
+          : html_page(429, 'Please wait', '<p class="lead">' . e($msg) . '</p><p><a class="link" href="./#contact">Back to the site</a></p>');
+}
+
 /* ---- Validate ------------------------------------------------------------- */
 $errors = [];
 if (len($values['name']) < 2 || len($values['name']) > 100) {
@@ -224,45 +320,95 @@ if ($errors) {
 }
 
 /* ---- Send ------------------------------------------------------------------ */
-if (!is_array($config) || empty($config['mail_to']) || empty($config['mail_from'])) {
-    error_log('[contact.php] config.php missing or incomplete');
+$required = ['smtp_host', 'smtp_username', 'smtp_password', 'mail_from', 'mail_to'];
+$missing = array_filter($required, fn($k) => empty($config[$k] ?? null));
+if (!is_array($config) || $missing) {
+    log_error('config.php missing or incomplete' . ($missing ? ' (missing: ' . implode(', ', $missing) . ')' : ''));
     $msg = 'The message service is not configured yet. Please try again later.';
     $json ? json_out(500, ['ok' => false, 'message' => $msg]) : html_page(500, 'Not available', '<p class="lead">' . e($msg) . '</p>');
 }
 
+// Count this attempt now (validated input, about to hit SMTP). Re-check to close the race.
+if (($wait = rate_limit($rlMax, $rlWindow, true)) > 0) {
+    header('Retry-After: ' . $wait);
+    $msg = 'Too many messages from your network. Please try again later.';
+    $json ? json_out(429, ['ok' => false, 'message' => $msg])
+          : html_page(429, 'Please wait', '<p class="lead">' . e($msg) . '</p><p><a class="link" href="./#contact">Back to the site</a></p>');
+}
+
 $topicLabel = $TOPICS[$values['topic']];
+$org = $values['organization'] !== '' ? $values['organization'] : '—';
+$sentAt = gmdate('Y-m-d H:i:s');
 $subject = trim($cfg('subject_prefix', '[CentauriNET]') . ' ' . $topicLabel . ' — ' . $values['name']);
-// RFC 2047 encode (name may contain non-ASCII); strip any newline just in case
-$subject = '=?UTF-8?B?' . base64_encode(str_replace(["\r", "\n"], ' ', $subject)) . '?=';
 
-$fromName = '=?UTF-8?B?' . base64_encode((string) $cfg('mail_from_name', 'CentauriNET website')) . '?=';
-$headers = [
-    'From'         => $fromName . ' <' . $config['mail_from'] . '>',
-    // Safe: FILTER_VALIDATE_EMAIL rejects CR/LF, so no header injection
-    'Reply-To'     => $values['email'],
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => '8bit',
-    'X-Mailer'     => 'CentauriNET contact form',
-];
-
-$body = "New message from the CentauriNET website\n"
+$text = "New message from the CentauriNET website\n"
       . str_repeat('=', 44) . "\n\n"
       . 'Name:         ' . $values['name'] . "\n"
       . 'Email:        ' . $values['email'] . "\n"
-      . 'Organization: ' . ($values['organization'] !== '' ? $values['organization'] : '—') . "\n"
+      . 'Organization: ' . $org . "\n"
       . 'Topic:        ' . $topicLabel . "\n"
-      . 'Sent (UTC):   ' . gmdate('Y-m-d H:i:s') . "\n\n"
+      . 'Sent (UTC):   ' . $sentAt . "\n\n"
       . "Message:\n" . str_repeat('-', 44) . "\n"
-      . wordwrap($values['message'], 76, "\n", false) . "\n";
+      . wordwrap($values['message'], 76, "\n", false) . "\n\n"
+      . "-- \nReply to this email to answer " . $values['name'] . " directly.\n";
 
-$sent = mail($config['mail_to'], $subject, $body, $headers);
+$row = fn(string $k, string $v) => '<tr><th align="left" valign="top" style="padding:4px 16px 4px 0;color:#555;font-weight:600">'
+    . e($k) . '</th><td style="padding:4px 0">' . $v . '</td></tr>';
+$html = '<!DOCTYPE html><html><body style="margin:0;padding:24px;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111">'
+      . '<h2 style="margin:0 0 16px;font-size:18px;color:#0E1C36">New message from the CentauriNET website</h2>'
+      . '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:16px">'
+      . $row('Name', e($values['name']))
+      . $row('Email', '<a href="mailto:' . e($values['email']) . '">' . e($values['email']) . '</a>')
+      . $row('Organization', e($org))
+      . $row('Topic', e($topicLabel))
+      . $row('Sent (UTC)', e($sentAt))
+      . '</table>'
+      . '<div style="padding:16px;border-left:3px solid #B9964B;background:#f7f5ef">'
+      . nl2br(e($values['message']), false) . '</div>'
+      . '<p style="margin-top:16px;color:#777;font-size:13px">Reply to this email to answer ' . e($values['name']) . ' directly.</p>'
+      . '</body></html>';
+
+$mail = new PHPMailer(true);
+$sent = false;
+try {
+    $mail->isSMTP();
+    $mail->Host       = (string) $config['smtp_host'];
+    $mail->Port       = (int) $cfg('smtp_port', 465);
+    $mail->SMTPAuth   = true;
+    $mail->Username   = (string) $config['smtp_username'];
+    $mail->Password   = (string) $config['smtp_password'];
+    $enc = strtolower((string) $cfg('smtp_encryption', 'ssl'));
+    $mail->SMTPSecure = $enc === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : ($enc === 'ssl' ? PHPMailer::ENCRYPTION_SMTPS : '');
+    $mail->SMTPAutoTLS = $enc !== 'none';
+    $mail->SMTPDebug  = 0;               // never echo the SMTP dialogue
+    $mail->Timeout    = 15;
+    $mail->CharSet    = PHPMailer::CHARSET_UTF8;
+    $mail->XMailer    = 'CentauriNET contact form';
+
+    $mail->setFrom((string) $config['mail_from'], (string) $cfg('mail_from_name', 'CentauriNET website'));
+    $mail->Sender = (string) $config['mail_from'];   // envelope sender (bounces)
+    foreach ((array) $config['mail_to'] as $to) {
+        $mail->addAddress((string) $to);
+    }
+    // Validated with FILTER_VALIDATE_EMAIL; PHPMailer also guards against header injection
+    $mail->addReplyTo($values['email'], $values['name']);
+
+    $mail->Subject = $subject;
+    $mail->isHTML(true);
+    $mail->Body    = $html;
+    $mail->AltBody = $text;
+
+    $sent = $mail->send();
+} catch (MailException $ex) {
+    log_error('SMTP send failed: ' . $mail->ErrorInfo);
+} catch (\Throwable $ex) {
+    log_error('send failed: ' . get_class($ex) . ': ' . $ex->getMessage());
+}
 
 // Single-use token either way
 unset($_SESSION['csrf_token'], $_SESSION['csrf_time']);
 
 if (!$sent) {
-    error_log('[contact.php] mail() returned false');
     $msg = 'We couldn\'t send your message right now. Please try again later.';
     $json ? json_out(502, ['ok' => false, 'message' => $msg])
           : html_page(502, 'Not sent', '<p class="lead">' . e($msg) . '</p><p><a class="link" href="./#contact">Back to the site</a></p>');

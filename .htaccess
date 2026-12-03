@@ -6,6 +6,9 @@
 </FilesMatch>
 Options -Indexes
 
+# Private folders (each also has its own deny-all .htaccess): runtime data and PHP libraries
+RedirectMatch 404 ^/(storage|vendor)(/|$)
+
 # Correct types for modern assets
 AddType image/webp .webp
 AddType font/woff2 .woff2

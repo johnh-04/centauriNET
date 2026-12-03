@@ -1,6 +1,5 @@
-# TODO: replace centaurinet.example with the real domain
 User-agent: *
 Allow: /
 Disallow: /contact.php
 
-Sitemap: https://centaurinet.example/sitemap.xml
+Sitemap: https://centaurinet.it/sitemap.xml

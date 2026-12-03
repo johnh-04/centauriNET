@@ -42,10 +42,13 @@ const LAYOUTS = {
       { name: 'JUPITER', at: [0.74, 0.50], r: 0.026, color: '#c9ac7c', bands: true },
       { name: 'SATURN',  at: [0.93, 0.24], r: 0.018, color: '#d8c48e', ring: true },
     ],
+    /* The two generic probes are illustrative, not spacecraft we operate.
+       OWLT check: Earth–Jupiter is 588–968 million km → 33–54 min one-way;
+       24 h ≈ 173 AU, where Voyager 1 is today (far beyond Saturn's ~9.5 AU). */
     probes: [
-      { id: 'CENTAURI-1', sub: 'AI TRIAGE · ON',  at: [0.60, 0.64], speed: 1.0 },
-      { id: 'PRB-02',     sub: 'FDIR NOMINAL',    at: [0.84, 0.40], speed: 0.8 },
-      { id: 'PRB-03',     sub: 'OWLT ≈ 24 H',      at: [0.80, 0.13], speed: 0.65 },
+      { id: 'CENTAURI-1 · CHIRON', sub: 'AI TRIAGE · ON', at: [0.60, 0.64], speed: 1.0 },
+      { id: 'DEEP-SPACE PROBE',    sub: 'OWLT ≈ 45 MIN',  at: [0.84, 0.40], speed: 0.8 },
+      { id: 'VOYAGER-CLASS',       sub: 'OWLT ≈ 24 H',    at: [0.80, 0.13], speed: 0.65 },
     ],
   },
   narrow: {
@@ -57,9 +60,9 @@ const LAYOUTS = {
       { name: 'SATURN',  at: [0.98, 0.52], r: 0.03, color: '#d8c48e', ring: true },
     ],
     probes: [
-      { id: 'CENTAURI-1', sub: 'AI TRIAGE · ON', at: [0.58, 0.74], speed: 1.0 },
-      { id: 'PRB-02',     sub: 'FDIR NOMINAL',   at: [0.86, 0.86], speed: 0.8 },
-      { id: 'PRB-03',     sub: 'OWLT ≈ 24 H',     at: [0.70, 0.58], speed: 0.65 },
+      { id: 'CENTAURI-1 · CHIRON', sub: 'AI TRIAGE · ON', at: [0.58, 0.74], speed: 1.0 },
+      { id: 'DEEP-SPACE PROBE',    sub: 'OWLT ≈ 45 MIN',  at: [0.86, 0.86], speed: 0.8 },
+      { id: 'VOYAGER-CLASS',       sub: 'OWLT ≈ 24 H',    at: [0.70, 0.58], speed: 0.65 },
     ],
   },
 };
@@ -407,12 +410,23 @@ export function initHeroCanvas(canvas) {
 
     // Label: ID in light gold, status in muted
     if (W >= 560) {
-      ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
+      const idFont = '500 11px "JetBrains Mono", ui-monospace, monospace';
+      const subFont = '400 10px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = idFont;
+      let w = ctx.measureText(pr.id).width;
+      ctx.font = subFont;
+      w = Math.max(w, ctx.measureText(pr.sub).width);
+      // Flip the label to the left of the probe if it would run off the canvas
+      const flip = pr.x + 18 + w > W - 12;
+      const lx = flip ? pr.x - 18 : pr.x + 18;
+      ctx.textAlign = flip ? 'right' : 'left';
+      ctx.font = idFont;
       ctx.fillStyle = C.gold300;
-      ctx.fillText(pr.id, pr.x + 18, pr.y - 4);
-      ctx.font = '400 10px "JetBrains Mono", ui-monospace, monospace';
+      ctx.fillText(pr.id, lx, pr.y - 4);
+      ctx.font = subFont;
       ctx.fillStyle = alpha(C.muted, 0.9);
-      ctx.fillText(pr.sub, pr.x + 18, pr.y + 9);
+      ctx.fillText(pr.sub, lx, pr.y + 9);
+      ctx.textAlign = 'left';
     }
   }
 

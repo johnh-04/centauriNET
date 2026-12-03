@@ -11,7 +11,7 @@ autonomous, intelligent systems at the edge — from deep space to the office.
 
 ```bash
 # PHP ≥ 8.1 is required for contact.php (macOS: brew install php)
-cp config.example.php config.php    # then edit the addresses
+cp config.example.php config.php    # then fill in SMTP credentials and addresses
 php -S localhost:8000
 # open http://localhost:8000
 ```
@@ -20,17 +20,56 @@ Without PHP you can preview everything except the form with any static server
 (`python3 -m http.server 8000`). Don't deploy to a host without PHP: it would serve
 `contact.php` as plain text.
 
-`mail()` needs a working mail transport on the server (sendmail/postfix, or the
-host's SMTP relay). On a laptop `php -S` usually can't deliver mail — the form
-then shows "couldn't send your message", which is the expected error path.
+## Contact form
+
+`contact.php` validates the message (CSRF token, honeypot, minimum fill time, per-session
+cooldown, max **5 messages per IP per hour**) and sends it through **authenticated SMTP** with
+[PHPMailer](https://github.com/PHPMailer/PHPMailer) 7.3.0, vendored in `vendor/phpmailer/`
+(plain `require`, no Composer, no build step). The email has a plain-text and an HTML part;
+**Reply-To** is the visitor, so you answer by pressing Reply.
+
+Runtime data lives in `storage/` (configurable with `storage_dir`):
+`storage/ratelimit/` holds one small JSON file per hashed IP, and `storage/logs/contact.log`
+records errors such as an SMTP authentication failure. Visitors only ever see a generic
+"couldn't send" message: SMTP details are never shown.
+
+### Test locally
+
+1. Use a real mailbox you can send from (e.g. the domain mailbox, or Gmail with an
+   [App Password](https://myaccount.google.com/apppasswords)).
+2. `cp config.example.php config.php` and fill in `smtp_host`, `smtp_port`, `smtp_encryption`,
+   `smtp_username`, `smtp_password`, `mail_from` (same mailbox as the username) and `mail_to`.
+3. `php -S localhost:8000`, open <http://localhost:8000/#contact> and send a message.
+4. If the form says it couldn't send, read `storage/logs/contact.log`
+   (`Could not authenticate` = wrong user/password; `Could not connect` = wrong host/port, or the
+   port is blocked by your network: try 587 + `tls`).
+5. To reset the rate limit while testing: `rm -rf storage/ratelimit`.
+
+`php -S` ignores `.htaccess`, so locally `storage/` is reachable over HTTP. That only matters
+on a real server, where Apache applies the deny rules.
+
+### On the hosting
+
+- PHP ≥ 8.1 with the `openssl` extension (standard on Italian shared hosts: Aruba, Register.it, Netsons…).
+- Create a mailbox on the domain (e.g. `website@centaurinet.it`) in the control panel and copy its
+  SMTP settings (usually SSL on port 465) into `config.php`. Upload `config.php` by SFTP: it is git-ignored.
+- `mail_from` must be that mailbox: hosts reject or spam-flag mail whose From doesn't match the
+  authenticated account. Make sure SPF/DKIM for the domain are enabled in the panel.
+- `storage/` must be writable by PHP (`chmod 700 storage` usually works; some hosts need 755).
+  Better still, set `storage_dir` to a folder outside the web root if the host gives you one.
+- Check that `https://<site>/storage/` and `https://<site>/vendor/` return 403/404, and that
+  `https://<site>/config.php` returns 403. All are blocked by `.htaccess`, which needs
+  `AllowOverride All` (the default on shared hosting).
 
 ## Structure
 
 ```
-index.html              one page: hero, mission, network, CENTAURI-1, SOft, TeamBRO,
+index.html              one page: hero, mission, network, CENTAURI-1 · Chiron, SOft, TeamBRO,
                         ground, roadmap, crew, references, contact, footer
-contact.php             form endpoint (JSON for fetch, HTML fallback without JS)
-config.example.php      copy to config.php (git-ignored)
+contact.php             form endpoint (JSON for fetch, HTML fallback without JS), SMTP via PHPMailer
+config.example.php      copy to config.php (git-ignored): SMTP credentials, addresses, limits
+vendor/phpmailer/       PHPMailer 7.3.0 (PHPMailer.php, SMTP.php, Exception.php + LICENSE), deny-all .htaccess
+storage/                runtime data (rate-limit counters, logs/contact.log), git-ignored, deny-all .htaccess
 .htaccess               Apache: protect config, compression, caching, CSP
 css/
   tokens.css            colours, type scale, spacing, motion, @font-face
