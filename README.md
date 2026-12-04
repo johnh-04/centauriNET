@@ -38,7 +38,7 @@ All settings are hidden fields at the top of the form in `index.html`:
 
 | Field | Value |
 |---|---|
-| `access_key` | the Web3Forms access key (**to fill in**: `YOUR-WEB3FORMS-ACCESS-KEY`) |
+| `access_key` | the Web3Forms access key for centaurinet20@gmail.com (set) |
 | `subject` | fallback subject used without JS |
 | `from_name` | `CentauriNET website` |
 | `redirect` | `https://centaurinet.it/thank-you.html` (no-JS thank-you page) |
