@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit people here, then run: python business-card/tools/make_cards.py  —  fields with \"todo\": true are placeholders to confirm before printing; set \"phone\": null to drop the line. A person may instead list \"contacts\": [{\"icon\": work-email|email|phone|web|linkedin, \"value\": ...}] in display order. People with private contact details go in cards.local.json (git-ignored, same \"people\" format), merged in by slug.",
+  "_comment": "Edit people here, then run: python business-card/tools/make_cards.py  —  fields with \"todo\": true are placeholders to confirm before printing; set \"phone\": null to drop the line. A person may instead list \"contacts\": [{\"icon\": work-email|email|phone|web|linkedin, \"value\": ...}] in display order. Optional: a cards.local.json with the same \"people\" format is merged in by slug.",
   "qr_url": "https://centaurinet.it",
   "tagline": "INTELLIGENCE AT THE EDGE OF THE SOLAR SYSTEM",
   "colors": {
@@ -10,6 +10,34 @@
     "muted": "#8E9AB5"
   },
   "people": [
+    {
+      "slug": "giovanni-pio-martello",
+      "name": "Giovanni Pio Martello",
+      "role": "Co-Founder & Technical CEO",
+      "title": "Space Systems Engineer",
+      "contacts": [
+        {
+          "icon": "work-email",
+          "value": "centaurinet20@gmail.com"
+        },
+        {
+          "icon": "email",
+          "value": "vannimart74@gmail.com"
+        },
+        {
+          "icon": "phone",
+          "value": "+39 377 549 2347"
+        },
+        {
+          "icon": "web",
+          "value": "gpmartello.com"
+        },
+        {
+          "icon": "linkedin",
+          "value": "/in/giovanni-pio-martello"
+        }
+      ]
+    },
     {
       "slug": "daniele-di-spirito",
       "name": "Daniele Di Spirito",

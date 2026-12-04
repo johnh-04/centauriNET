@@ -12,7 +12,7 @@ Biglietti 85 × 55 mm orizzontali, fronte e retro, pronti per la stampa.
 
 ## File per la tipografia
 
-Ogni persona ha la sua cartella (`giovanni-pio-martello/`, solo in locale; `daniele-di-spirito/`; `maurizio-camposeo/`):
+Ogni persona ha la sua cartella (`giovanni-pio-martello/`, `daniele-di-spirito/`, `maurizio-camposeo/`):
 
 - **`business-card.pdf`**: il file da mandare. 2 pagine (1 = fronte, 2 = retro), 91 × 61 mm con abbondanza; TrimBox (85 × 55) e BleedBox impostati. Il fronte è uguale per tutti.
 - `front.svg`, `back.svg`: sorgenti vettoriali, con abbondanza.
@@ -47,7 +47,7 @@ In `cards.json` i campi con `"todo": true` sono segnaposto:
 ## Rigenerare / aggiungere una persona
 
 1. Modificate `cards.json` (nome, ruolo, titolo, contatti; `slug` = nome della cartella). I titoli lunghi vanno a capo da soli e il nome si riduce se non entra.
-   Le persone con contatti privati (email o telefono personali) vanno invece in `cards.local.json`, che git ignora. Usate lo stesso formato e partite da `cards.local.example.json`; anche la cartella generata per quella persona va aggiunta al `.gitignore`. I contatti sono in corpo 7 pt (minimo 6,5 pt): lo script si ferma se una riga non entra o se il blocco esce dal margine di sicurezza.
+   Facoltativo: un file `cards.local.json` con lo stesso formato (vedi `cards.local.example.json`) viene unito a `cards.json` per slug. Attenzione: non è più escluso da git. I contatti sono in corpo 7 pt (minimo 6,5 pt): lo script si ferma se una riga non entra o se il blocco esce dal margine di sicurezza.
 2. Lanciate:
 
    ```sh
