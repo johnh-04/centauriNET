@@ -20,7 +20,8 @@ AddType application/manifest+json .webmanifest
 </IfModule>
 
 # Caching: fonts and images for a year, CSS/JS for a week, HTML always revalidated.
-# (Bump file names or add ?v= query strings when CSS/JS change.)
+# CSS/JS changes: bump the ?v= in index.html (sections.css, main.js) and in main.js (contact.js),
+# because Altervista also tells browsers to cache JS/CSS for 30 days.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType font/woff2 "access plus 1 year"

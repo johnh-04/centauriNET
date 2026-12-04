@@ -41,7 +41,7 @@ All settings are hidden fields at the top of the form in `index.html`:
 | `access_key` | the Web3Forms access key for centaurinet20@gmail.com (set) |
 | `subject` | fallback subject used without JS |
 | `from_name` | `CentauriNET website` |
-| `redirect` | `https://centaurinet.it/thank-you.html` (no-JS thank-you page) |
+| `redirect` | `https://www.centaurinet.it/thank-you.html` (no-JS thank-you page) |
 
 The access key is **public by design**: it only lets someone send a message to the inbox the key belongs to,
 so it's fine to have it in the HTML and in git.
