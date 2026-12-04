@@ -1,0 +1,46 @@
+{
+  "_comment": "Edit people here, then run: python business-card/tools/make_cards.py  —  fields with \"todo\": true are placeholders to confirm before printing; set \"phone\": null to drop the line. A person may instead list \"contacts\": [{\"icon\": work-email|email|phone|web|linkedin, \"value\": ...}] in display order. People with private contact details go in cards.local.json (git-ignored, same \"people\" format), merged in by slug.",
+  "qr_url": "https://centaurinet.it",
+  "tagline": "INTELLIGENCE AT THE EDGE OF THE SOLAR SYSTEM",
+  "colors": {
+    "navy": "#0E1C36",
+    "gold": "#B9964B",
+    "gold_light": "#D6B873",
+    "white": "#EEF5FD",
+    "muted": "#8E9AB5"
+  },
+  "people": [
+    {
+      "slug": "daniele-di-spirito",
+      "name": "Daniele Di Spirito",
+      "role": "Co-Founder & CTO",
+      "title": "Flight Software Engineer",
+      "email": {
+        "value": "daniele@centaurinet.it",
+        "todo": true
+      },
+      "phone": {
+        "value": "+39 XXX XXX XXXX",
+        "todo": true
+      },
+      "web": "centaurinet.it",
+      "linkedin": "/in/daniele-di-spirito-696385234"
+    },
+    {
+      "slug": "maurizio-camposeo",
+      "name": "Maurizio Camposeo",
+      "role": "Co-Founder & VP of Engineering",
+      "title": "Ground Segment & Mission Operations Engineer",
+      "email": {
+        "value": "maurizio@centaurinet.it",
+        "todo": true
+      },
+      "phone": {
+        "value": "+39 XXX XXX XXXX",
+        "todo": true
+      },
+      "web": "centaurinet.it",
+      "linkedin": "/in/maurizio-camposeo-636895281"
+    }
+  ]
+}

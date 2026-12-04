@@ -1,13 +1,13 @@
 # CentauriNET — Apache settings (ignored by `php -S` and other servers)
 
-# Never serve secrets or example config directly
-<FilesMatch "^(config\.php|config\.example\.php|\.gitignore|README\.md)$">
+# Never serve repository files directly (config.php is legacy: never upload it)
+<FilesMatch "^(config\.php|\.gitignore|README\.md)$">
   Require all denied
 </FilesMatch>
 Options -Indexes
 
-# Private folders (each also has its own deny-all .htaccess): runtime data and PHP libraries
-RedirectMatch 404 ^/(storage|vendor)(/|$)
+# Repository-only folder (print files for the business cards): not part of the site
+RedirectMatch 404 ^/business-card(/|$)
 
 # Correct types for modern assets
 AddType image/webp .webp
@@ -40,5 +40,5 @@ AddType application/manifest+json .webmanifest
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://centaurinet.it https://www.centaurinet.it https://api.web3forms.com"
 </IfModule>

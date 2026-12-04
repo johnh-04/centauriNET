@@ -4,73 +4,69 @@ One-page site for CentauriNET, an early-stage Italian deep-tech company building
 autonomous, intelligent systems at the edge — from deep space to the office.
 
 - **Stack:** semantic HTML5, modern CSS (custom properties, grid, flex), vanilla JS (ES modules).
-  No frameworks, no build step, no external CDNs. PHP only for the contact form.
+  No frameworks, no build step, no external CDNs, no server-side code: the contact form posts to Web3Forms.
 - **Fonts:** Space Grotesk, Inter, JetBrains Mono — self-hosted variable WOFF2 (latin subset) in `assets/fonts/`.
 
 ## Run locally
 
 ```bash
-# PHP ≥ 8.1 is required for contact.php (macOS: brew install php)
-cp config.example.php config.php    # then fill in SMTP credentials and addresses
-php -S localhost:8000
+python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Without PHP you can preview everything except the form with any static server
-(`python3 -m http.server 8000`). Don't deploy to a host without PHP: it would serve
-`contact.php` as plain text.
+Any static server works. The site has no server-side code, so it runs on any static host (Altervista included).
 
-## Contact form
+## Contact form (Web3Forms)
 
-`contact.php` validates the message (CSRF token, honeypot, minimum fill time, per-session
-cooldown, max **5 messages per IP per hour**) and sends it through **authenticated SMTP** with
-[PHPMailer](https://github.com/PHPMailer/PHPMailer) 7.3.0, vendored in `vendor/phpmailer/`
-(plain `require`, no Composer, no build step). The email has a plain-text and an HTML part;
-**Reply-To** is the visitor, so you answer by pressing Reply.
+The form is sent **directly from the browser** to [Web3Forms](https://web3forms.com)
+(`https://api.web3forms.com/submit`), which forwards every message to **centaurinet20@gmail.com**.
+The hosting never sends mail and never opens outbound connections. That matters on Altervista, which can
+block outbound SMTP and outbound connections from PHP.
 
-Runtime data lives in `storage/` (configurable with `storage_dir`):
-`storage/ratelimit/` holds one small JSON file per hashed IP, and `storage/logs/contact.log`
-records errors such as an SMTP authentication failure. Visitors only ever see a generic
-"couldn't send" message: SMTP details are never shown.
+- **With JS** (`js/contact.js`): the browser validates the fields, then the script submits with `fetch` and shows success/error in place, without a reload.
+  - Subject: `[centaurinet.it] <topic> — <name>`.
+  - Reply-To is the visitor's email, so you answer by pressing Reply in Gmail.
+- **Without JS**: the browser posts the form directly. Web3Forms then redirects to `thank-you.html`.
+  - The subject is the fixed fallback `[centaurinet.it] New message from the website`.
+  - Reply-To is still the visitor (Web3Forms uses the `email` field).
+- **Anti-spam**: Web3Forms' `botcheck` honeypot (a hidden checkbox), plus Web3Forms' own filtering.
+- **CSP** (`.htaccess`): `connect-src` and `form-action` allow `https://api.web3forms.com`.
 
-### Test locally
+### Configuration: one place
 
-1. Use a real mailbox you can send from (e.g. the domain mailbox, or Gmail with an
-   [App Password](https://myaccount.google.com/apppasswords)).
-2. `cp config.example.php config.php` and fill in `smtp_host`, `smtp_port`, `smtp_encryption`,
-   `smtp_username`, `smtp_password`, `mail_from` (same mailbox as the username) and `mail_to`.
-3. `php -S localhost:8000`, open <http://localhost:8000/#contact> and send a message.
-4. If the form says it couldn't send, read `storage/logs/contact.log`
-   (`Could not authenticate` = wrong user/password; `Could not connect` = wrong host/port, or the
-   port is blocked by your network: try 587 + `tls`).
-5. To reset the rate limit while testing: `rm -rf storage/ratelimit`.
+All settings are hidden fields at the top of the form in `index.html`:
 
-`php -S` ignores `.htaccess`, so locally `storage/` is reachable over HTTP. That only matters
-on a real server, where Apache applies the deny rules.
+| Field | Value |
+|---|---|
+| `access_key` | the Web3Forms access key (**to fill in**: `YOUR-WEB3FORMS-ACCESS-KEY`) |
+| `subject` | fallback subject used without JS |
+| `from_name` | `CentauriNET website` |
+| `redirect` | `https://centaurinet.it/thank-you.html` (no-JS thank-you page) |
 
-### On the hosting
+The access key is **public by design**: it only lets someone send a message to the inbox the key belongs to,
+so it's fine to have it in the HTML and in git.
 
-- PHP ≥ 8.1 with the `openssl` extension (standard on Italian shared hosts: Aruba, Register.it, Netsons…).
-- Create a mailbox on the domain (e.g. `website@centaurinet.it`) in the control panel and copy its
-  SMTP settings (usually SSL on port 465) into `config.php`. Upload `config.php` by SFTP: it is git-ignored.
-- `mail_from` must be that mailbox: hosts reject or spam-flag mail whose From doesn't match the
-  authenticated account. Make sure SPF/DKIM for the domain are enabled in the panel.
-- `storage/` must be writable by PHP (`chmod 700 storage` usually works; some hosts need 755).
-  Better still, set `storage_dir` to a folder outside the web root if the host gives you one.
-- Check that `https://<site>/storage/` and `https://<site>/vendor/` return 403/404, and that
-  `https://<site>/config.php` returns 403. All are blocked by `.htaccess`, which needs
-  `AllowOverride All` (the default on shared hosting).
+### Get the access key (one time)
+
+1. Go to <https://web3forms.com>, enter **centaurinet20@gmail.com** and create an access key.
+   Web3Forms emails it to that address. Messages are always delivered to the email the key was created with.
+2. Paste it into `index.html` in place of `YOUR-WEB3FORMS-ACCESS-KEY`.
+3. Test: open the site, send a message, check the centaurinet20@gmail.com inbox (and the Spam folder the
+   first time; mark it "Not spam"). Until the key is set, the form says "not configured yet" and the console
+   shows `[contact] Web3Forms access_key is not set`.
+4. Optional: in the Web3Forms dashboard, restrict the key to the `centaurinet.it` domain.
+
+The old PHP/SMTP path (`contact.php`, `config.php`, PHPMailer) has been removed. If an old `config.php`,
+`contact.php`, `vendor/` or `storage/` folder is still on the hosting, delete it.
 
 ## Structure
 
 ```
-index.html              one page: hero, mission, network, CENTAURI-1 · Chiron, SOft, TeamBRO,
-                        ground, roadmap, crew, references, contact, footer
-contact.php             form endpoint (JSON for fetch, HTML fallback without JS), SMTP via PHPMailer
-config.example.php      copy to config.php (git-ignored): SMTP credentials, addresses, limits
-vendor/phpmailer/       PHPMailer 7.3.0 (PHPMailer.php, SMTP.php, Exception.php + LICENSE), deny-all .htaccess
-storage/                runtime data (rate-limit counters, logs/contact.log), git-ignored, deny-all .htaccess
-.htaccess               Apache: protect config, compression, caching, CSP
+index.html              one page: hero, mission, status, network, CENTAURI-1 · Chiron, SOft, what's new,
+                        TeamBRO (spin-off), ground, roadmap, crew, references, contact (Web3Forms), footer
+thank-you.html          shown after a no-JS form submission (Web3Forms redirect)
+.htaccess               Apache: compression, caching, security headers + CSP (allows api.web3forms.com)
+business-card/          print files + generator for the business cards (repo only, not uploaded)
 css/
   tokens.css            colours, type scale, spacing, motion, @font-face
   base.css              reset, typography, brand primitives (NET subscript, star bullets), a11y
@@ -84,7 +80,7 @@ js/
   network-graph.js      interactive constellation
   satellite.js          CENTAURI-1 exploded view
   teambro-wave.js       speaker-aware waveform demo
-  contact.js            form enhancement (validation, fetch, states)
+  contact.js            form enhancement: validation, fetch to Web3Forms, success/error states
 assets/
   logos/                WebP logos (transparent); src/ keeps the original JPEGs + alpha PNG masters
   img/                  og-image.jpg / og-image.webp (1200×630)

@@ -218,7 +218,50 @@
 .mission__name { color: var(--muted); max-width: 60ch; }
 
 /* ==========================================================================
-   02 · THE NETWORK — constellation graph
+   02 · WHERE WE ARE TODAY — status cards
+   ========================================================================== */
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.state[data-state="done"] { color: var(--cyan-300); }
+.state[data-state="progress"] { color: var(--gold-300); }
+.state[data-state="progress"]::before { box-shadow: 0 0 8px currentColor; }
+.state[data-state="concept"] { color: var(--muted); border-style: dashed; }
+.state[data-state="concept"]::before { background: transparent; border: 1px solid currentColor; }
+
+.status-legend { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.status-legend .state { opacity: 0.85; }
+
+.status-grid { list-style: none; padding: 0; }
+.status-card { display: flex; flex-direction: column; }
+.status-card[data-state="concept"] { background: transparent; border-style: dashed; border-color: var(--line-strong); }
+.status-card__top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-5); }
+.status-card__kind { color: var(--muted); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.status-card h3 { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
+.status-card p { font-size: var(--fs-sm); }
+.status-card__owner {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--star-100) !important;
+  font-weight: 500;
+}
+.status-card > p:not(.status-card__owner) { margin-bottom: var(--space-4); }
+.status-card__owner { border-top: 1px solid var(--line-soft); }
+.status-card__owner .mono { display: inline-block; min-width: 4.5rem; color: var(--muted); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+
+/* ==========================================================================
+   03 · THE NETWORK — constellation graph
    ========================================================================== */
 .network__layout { display: grid; gap: var(--space-6); }
 
@@ -258,6 +301,9 @@
 .node__orb svg { width: 60%; height: 60%; color: var(--star-100); }
 .node--core .node__orb svg { color: var(--star-100); width: 46%; height: 46%; }
 .node--locked .node__orb { border-style: dashed; }
+.node--spinoff .node__orb { width: 2.75rem; height: 2.75rem; margin-left: 0.375rem; opacity: 0.85; }
+.node--spinoff .node__name { font-size: var(--fs-base); }
+.node--spinoff .node__tag { color: var(--muted); }
 .node--locked .node__orb svg { color: var(--muted); width: 46%; height: 46%; }
 .node__name { align-self: end; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; }
 .node__tag { color: var(--gold-300); }
@@ -295,6 +341,9 @@
   .node__link:focus-visible { outline-offset: 6px; }
   .node__orb { width: 4.5rem; height: 4.5rem; margin-bottom: var(--space-2); }
   .node--core { width: 13rem; transform: translate(-50%, -3.25rem); }
+  .node--spinoff { width: 11rem; transform: translate(-50%, -1.75rem); }
+  .node--spinoff .node__orb { width: 3.25rem; height: 3.25rem; margin-left: 0; }
+  .node--spinoff .node__name { font-size: var(--fs-sm); }
   .node--core .node__orb {
     width: 6.5rem;
     height: 6.5rem;
@@ -397,7 +446,7 @@
 .chain__item strong { display: block; margin-bottom: var(--space-1); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-lg); }
 
 /* ==========================================================================
-   03 · CENTAURI-1 — exploded satellite
+   04 · CENTAURI-1 — exploded satellite
    ========================================================================== */
 .c1__name { color: var(--gold-500); font-weight: 400; white-space: nowrap; }
 .c1__etymology {
@@ -513,7 +562,7 @@
 .heritage .placeholder { margin-left: var(--space-2); }
 
 /* ==========================================================================
-   04 · SOft — architecture stack
+   05 · SOft — architecture stack
    ========================================================================== */
 .product-mark__title { display: inline-flex; align-items: flex-start; font-size: var(--fs-3xl); }
 .product-mark__title .tip { font-size: 1rem; margin-left: 0.2em; }
@@ -700,9 +749,67 @@
 }
 
 /* ==========================================================================
-   05 · TeamBRO — voice demo
+   06 · WHAT'S NEW — prior art, our contribution, who it's for
+   ========================================================================== */
+.prior-art {
+  padding: var(--space-5) var(--space-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+.prior-art__title { color: var(--muted); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-bottom: var(--space-4); }
+.prior-art__list { list-style: none; padding: 0; display: grid; gap: var(--space-4); }
+@media (min-width: 64em) { .prior-art__list { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); } }
+.prior-art__list li { color: var(--muted); font-size: var(--fs-sm); }
+.prior-art__list strong { display: block; color: var(--star-100); font-weight: 500; margin-bottom: var(--space-1); }
+
+.new-title { margin: var(--space-8) 0 var(--space-6); font-size: var(--fs-2xl); letter-spacing: -0.02em; }
+.new-list { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
+@media (min-width: 48em) { .new-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .new-list { grid-template-columns: repeat(6, 1fr); } .new-item { grid-column: span 2; } .new-item:nth-child(4) { grid-column: 2 / span 2; } }
+.new-item { padding-top: var(--space-5); border-top: 1px solid var(--gold-500); }
+.new-item__n { display: block; color: var(--gold-300); margin-bottom: var(--space-3); }
+.new-item h4 { margin-bottom: var(--space-2); }
+.new-item p { color: var(--muted); font-size: var(--fs-sm); }
+
+.new-closing {
+  max-width: 44rem;
+  margin: var(--space-8) auto 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  color: var(--star-100);
+}
+
+.audience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-soft);
+}
+.audience__label { color: var(--gold-300); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.audience__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-3); }
+.audience__list li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--star-100);
+  font-size: var(--fs-sm);
+}
+
+/* ==========================================================================
+   07 · TeamBRO — spin-off, visually secondary
    ========================================================================== */
 .product-mark__title em { font-style: normal; color: var(--gold-500); }
+.teambro { padding-block: calc(var(--section-pad) * 0.6); }
+.product-mark--sm { flex-wrap: wrap; }
+.product-mark--sm svg { width: 2.5rem; height: 2.5rem; }
+.product-mark--sm .product-mark__title { font-size: var(--fs-2xl); }
+.teambro .lead { font-size: var(--fs-base); }
 .tb-features { margin-top: var(--space-6); }
 .tb-features li { color: var(--muted); }
 .tb-features strong { color: var(--star-100); font-weight: 600; }
@@ -800,7 +907,7 @@
 .tb-demo__cap { margin-top: var(--space-4); color: var(--muted); text-transform: none; letter-spacing: 0.02em; }
 
 /* ==========================================================================
-   06 · GROUND SEGMENT — tracking dish
+   08 · GROUND SEGMENT — tracking dish
    ========================================================================== */
 .ground-list { list-style: none; padding: 0; display: grid; gap: var(--space-5); margin-top: var(--space-7); }
 .ground-list li { display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--line-soft); }
@@ -856,7 +963,7 @@
 .tracker__ground--hatch { stroke: var(--line-soft); }
 
 /* ==========================================================================
-   07 · ROADMAP — trajectory
+   09 · ROADMAP — trajectory
    ========================================================================== */
 .trajectory { position: relative; }
 .trajectory__path { display: none; }
@@ -946,7 +1053,7 @@
 }
 
 /* ==========================================================================
-   08 · THE CREW
+   10 · THE CREW
    ========================================================================== */
 .crew { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
 @media (min-width: 48em) { .crew { grid-template-columns: repeat(3, 1fr); } }
@@ -999,13 +1106,13 @@
 .future-crew__cta { margin-top: var(--space-5); color: var(--muted); }
 
 /* ==========================================================================
-   09 · REFERENCES
+   11 · REFERENCES
    ========================================================================== */
 .references .card-grid { list-style: none; padding: 0; }
 .ref { min-height: 10rem; display: grid; align-content: space-between; }
 
 /* ==========================================================================
-   10 · CONTACT
+   12 · CONTACT
    ========================================================================== */
 .contact__grid { display: grid; gap: var(--space-7); }
 @media (min-width: 64em) { .contact__grid { grid-template-columns: 1fr 1.3fr; gap: var(--space-9); align-items: start; } }
@@ -1049,3 +1156,4 @@
   .site-footer__links { row-gap: 0; }
   .site-footer__links a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
 }
+.contact__meta a[href^="mailto:"] { text-transform: none; letter-spacing: 0.02em; }

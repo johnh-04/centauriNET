@@ -1,9 +1,9 @@
-# Contact-form secrets (copy config.example.php → config.php)
+# Legacy contact-form secrets (the form now uses Web3Forms): never commit or upload
 config.php
 
-# Runtime data of the contact form (rate-limit counters, error log)
-storage/*
-!storage/.htaccess
+# Business cards with private contact details: data and generated files stay local
+business-card/cards.local.json
+business-card/giovanni-pio-martello/
 
 # OS / editor
 .DS_Store
@@ -11,3 +11,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Python
+__pycache__/

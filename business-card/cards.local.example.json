@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy to cards.local.json (git-ignored) for cards with private contact details. Same format as cards.json; an entry with an existing slug replaces it.",
+  "people": [
+    {
+      "slug": "first-last",
+      "name": "First Last",
+      "role": "Co-Founder & …",
+      "title": "…",
+      "contacts": [
+        {
+          "icon": "work-email",
+          "value": "centaurinet20@gmail.com"
+        },
+        {
+          "icon": "email",
+          "value": "you@example.com"
+        },
+        {
+          "icon": "phone",
+          "value": "+39 …"
+        },
+        {
+          "icon": "web",
+          "value": "example.com"
+        },
+        {
+          "icon": "linkedin",
+          "value": "/in/your-slug"
+        }
+      ]
+    }
+  ]
+}

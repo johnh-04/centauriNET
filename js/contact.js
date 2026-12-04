@@ -1,13 +1,18 @@
 /**
- * Contact form — progressive enhancement
+ * Contact form — progressive enhancement over a plain Web3Forms POST
  *
- * Without JS the form posts to contact.php, which answers with an HTML page
- * (and asks for a one-click confirmation to obtain a CSRF token).
- * With JS this module:
- *  - fetches a CSRF token from contact.php (also starts the anti-bot timer)
- *  - validates fields client-side (the server re-validates everything)
- *  - submits with fetch and shows success / error states in place
+ * The form's own hidden fields hold the configuration (access key, subject,
+ * sender name, no-JS redirect): edit them in index.html, nowhere else.
+ * Without JS the browser posts straight to Web3Forms, which redirects to
+ * thank-you.html. With JS this module:
+ *  - validates fields client-side
+ *  - builds the subject "[centaurinet.it] <topic> — <name>" and Reply-To = visitor
+ *  - submits to https://api.web3forms.com/submit with fetch and shows
+ *    success / error states in place, without reloading the page
  */
+const ENDPOINT = 'https://api.web3forms.com/submit';
+const PLACEHOLDER_KEY = 'YOUR-WEB3FORMS-ACCESS-KEY';
+
 const RULES = {
   name: (v) => (v.length < 2 ? 'Please enter your name.' : v.length > 100 ? 'That name is a bit long (max 100 characters).' : ''),
   email: (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email address.' : v.length > 190 ? 'That email is too long.' : ''),
@@ -17,31 +22,13 @@ const RULES = {
 };
 
 export function initContact(form) {
+  form.noValidate = true;                       // JS validation replaces the browser's bubbles
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector('[data-label]');
-  const tokenInput = form.querySelector('[name="csrf_token"]');
-  const endpoint = form.getAttribute('action');
-  let tokenReady = refreshToken();
-
-  async function refreshToken() {
-    try {
-      const res = await fetch(`${endpoint}?action=token`, {
-        credentials: 'same-origin',
-        headers: { Accept: 'application/json' },
-        cache: 'no-store',
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      tokenInput.value = data.token || '';
-      return true;
-    } catch {
-      // Static hosting without PHP, or offline: we'll explain on submit
-      return false;
-    }
-  }
-
   const fieldOf = (name) => form.elements.namedItem(name);
+  const value = (name) => (fieldOf(name)?.value || '').trim();
+
   function setError(name, msg) {
     const input = fieldOf(name);
     if (!input) return;
@@ -53,7 +40,7 @@ export function initContact(form) {
   function validate() {
     let first = null;
     for (const [name, rule] of Object.entries(RULES)) {
-      const msg = rule((fieldOf(name)?.value || '').trim());
+      const msg = rule(value(name));
       setError(name, msg);
       if (msg && !first) first = fieldOf(name);
     }
@@ -67,6 +54,12 @@ export function initContact(form) {
     button.disabled = on;
     button.setAttribute('aria-busy', String(on));
     label.textContent = on ? 'Transmitting…' : 'Transmit message';
+  }
+  function sent(name) {
+    showStatus('success', `Message received — thank you, ${name}. We'll get back to you soon.`);
+    form.reset();
+    form.classList.add('is-sent');
+    setTimeout(() => form.classList.remove('is-sent'), 4000);
   }
 
   // Re-validate a field as soon as the user fixes it
@@ -84,37 +77,52 @@ export function initContact(form) {
     const invalid = validate();
     if (invalid) { invalid.focus(); return; }
 
-    busy(true);
-    const haveToken = await tokenReady;
-    if (!haveToken) {
-      busy(false);
-      showStatus('error', 'The message service is not reachable right now. Please try again later.');
+    const name = value('name');
+    // Honeypot ticked: a bot. Pretend it worked, send nothing.
+    if (fieldOf('botcheck')?.checked) { sent(name); return; }
+
+    const key = value('access_key');
+    if (!key || key === PLACEHOLDER_KEY) {
+      console.warn('[contact] Web3Forms access_key is not set in index.html');
+      showStatus('error', 'The message service is not configured yet. Please try again later.');
+      status.focus({ preventScroll: true });
       return;
     }
 
+    const topic = fieldOf('topic');
+    const topicLabel = topic.options[topic.selectedIndex]?.text || 'Other';
+    const payload = {
+      access_key: key,
+      subject: `[centaurinet.it] ${topicLabel} — ${name}`,
+      from_name: value('from_name') || 'CentauriNET website',
+      replyto: value('email'),
+      name,
+      email: value('email'),
+      organization: value('organization') || '—',
+      topic: topicLabel,
+      message: value('message'),
+      botcheck: false,
+    };
+
+    busy(true);
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(ENDPOINT, {
         method: 'POST',
-        body: new FormData(form),
-        credentials: 'same-origin',
-        headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        showStatus('success', data.message || 'Message received. We\'ll get back to you soon.');
-        form.reset();
-        form.classList.add('is-sent');
-        setTimeout(() => form.classList.remove('is-sent'), 4000);
+      if (res.ok && data.success) {
+        sent(name);
       } else {
-        if (data.errors) Object.entries(data.errors).forEach(([k, v]) => setError(k, v));
-        showStatus('error', data.message || 'Something went wrong. Please try again.');
+        console.warn('[contact] Web3Forms error', res.status, data.message);
+        showStatus('error', 'We couldn\'t send your message right now. Please try again later.');
       }
     } catch {
       showStatus('error', 'Network error — the message was not sent. Please try again.');
     } finally {
       busy(false);
       status.focus({ preventScroll: true });
-      tokenReady = refreshToken();   // tokens are single-use
     }
   });
 }
