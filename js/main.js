@@ -219,5 +219,5 @@ import('./hero-canvas.js').then(({ initHeroCanvas }) => {
 lazy('#network-graph', async (el) => (await import('./network-graph.js')).initNetworkGraph(el));
 lazy('#satellite', async (el) => (await import('./satellite.js')).initSatellite(el));
 lazy('#teambro-wave', async (el) => (await import('./teambro-wave.js')).initTeambroWave(el));
-lazy('#contact-form', async (el) => (await import('./contact.js?v=20261204')).initContact(el), '800px');
+lazy('#contact-form', async (el) => (await import('./contact.js?v=20261205')).initContact(el), '800px');
 

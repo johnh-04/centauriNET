@@ -793,6 +793,15 @@
 }
 .audience__label { color: var(--gold-300); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .audience__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-3); }
+.audience__model {
+  flex-basis: 100%;
+  max-width: 46rem;
+  margin: var(--space-5) auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.audience__model strong { color: var(--star-100); font-weight: 500; }
 .audience__list li {
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--line);
@@ -1103,13 +1112,28 @@
 .seat__tag { color: var(--muted); display: inline-flex; align-items: center; gap: var(--space-2); }
 .seat__tag::before { content: ""; width: 8px; height: 8px; border: 1px dashed var(--gold-300); border-radius: 50%; }
 .seat h4 { font-size: var(--fs-base); }
+.seat p { color: var(--muted); font-size: var(--fs-sm); }
+.future-crew__intro { max-width: 52rem; color: var(--muted); margin-bottom: var(--space-6); }
 .future-crew__cta { margin-top: var(--space-5); color: var(--muted); }
+.future-crew__cta .mono { color: var(--gold-300); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-right: var(--space-3); }
 
 /* ==========================================================================
    11 · REFERENCES
    ========================================================================== */
 .references .card-grid { list-style: none; padding: 0; }
-.ref { min-height: 10rem; display: grid; align-content: space-between; }
+.ref { min-height: 10rem; display: flex; flex-direction: column; }
+.ref p, .ref__list li { color: var(--muted); }
+.ref strong { color: var(--star-100); font-weight: 500; }
+.ref__list { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.ref__cta { margin-top: auto; padding-top: var(--space-4); align-self: flex-start; }
+.refs-note { margin-top: var(--space-6); color: var(--muted); font-size: var(--fs-xs); }
+
+/* What we're looking for */
+.looking__grid { list-style: none; padding: 0; }
+.ask { display: flex; flex-direction: column; }
+.ask h3 { font-size: var(--fs-lg); }
+.ask p { font-size: var(--fs-sm); }
+.ask__cta { margin-top: auto; padding-top: var(--space-5); align-self: flex-start; }
 
 /* ==========================================================================
    12 · CONTACT

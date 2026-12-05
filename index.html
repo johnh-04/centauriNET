@@ -45,11 +45,11 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections.css?v=20261204">
+  <link rel="stylesheet" href="css/sections.css?v=20261205">
 
   <!-- Flag JS early so .reveal elements start hidden only when JS can reveal them -->
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="js/main.js?v=20261204"></script>
+  <script type="module" src="js/main.js?v=20261205"></script>
 
   <script type="application/ld+json">
   {
@@ -172,7 +172,7 @@
           <li><a href="#soft">SOft <span class="mono">05</span></a></li>
           <li><a href="#whats-new">What's new <span class="mono">06</span></a></li>
           <li><a href="#team">Team <span class="mono">10</span></a></li>
-          <li><a href="#contact">Contact <span class="mono">12</span></a></li>
+          <li><a href="#contact">Contact <span class="mono">13</span></a></li>
         </ul>
       </div>
     </nav>
@@ -206,7 +206,7 @@
         <li><a href="#soft">SOft <span class="mono">05</span></a></li>
         <li><a href="#whats-new">What's new <span class="mono">06</span></a></li>
         <li><a href="#team">Team <span class="mono">10</span></a></li>
-        <li><a href="#contact">Contact <span class="mono">12</span></a></li>
+        <li><a href="#contact">Contact <span class="mono">13</span></a></li>
       </ul>
     </nav>
   </div>
@@ -843,6 +843,12 @@
             <li>Science missions</li>
             <li>CubeSat &amp; small-sat teams</li>
           </ul>
+          <p class="audience__model">
+            <strong>Planned model:</strong> licensing on-board software (SOft and its AI applications) and providing
+            engineering services to mission teams and integrators. <strong>Funding path:</strong> university pre-incubation
+            and public programmes (e.g. ESA business incubation), then private pre-seed investment once a working
+            prototype exists. <strong>No revenue yet.</strong>
+          </p>
         </div>
       </div>
     </section>
@@ -1067,13 +1073,13 @@
         </header>
 
         <ul class="crew" role="list">
-          <!-- Photos: square WebP in assets/img/team/ (240px + 2x), shown inside the avatar disc.
+          <!-- Photos: square WebP in assets/img/team/ (240px + 400px), shown inside the avatar disc.
                Alt is empty because the name follows in the <h3>. TODO: photo for Maurizio (still initials). -->
           <li class="crew-card card reveal" style="--i:0">
             <div class="avatar avatar--photo" aria-hidden="true">
               <svg viewBox="0 0 120 120"><circle class="avatar__orbit" cx="60" cy="60" r="56"/><circle class="avatar__disc" cx="60" cy="60" r="46"/><use href="#sym-star" x="96" y="6" width="16" height="16"/></svg>
               <img class="avatar__img" src="assets/img/team/giovanni-240.webp"
-                   srcset="assets/img/team/giovanni-240.webp 240w, assets/img/team/giovanni-480.webp 480w"
+                   srcset="assets/img/team/giovanni-240.webp 240w, assets/img/team/giovanni-400.webp 400w"
                    sizes="92px" width="240" height="240" alt="" loading="lazy" decoding="async">
             </div>
             <h3>Giovanni Pio Martello</h3>
@@ -1116,58 +1122,122 @@
           </li>
         </ul>
 
-        <!-- TODO: confirm whether to keep the "Future crew" block -->
+        <!-- Future roles: real gaps in the team today, not job openings -->
         <div class="future-crew">
-          <h3 class="future-crew__title mono">Future crew · open seats</h3>
+          <h3 class="future-crew__title mono">Future roles</h3>
+          <p class="future-crew__intro">
+            Today Giovanni covers payload, telemetry and on-board data handling; Daniele covers SOft, flight software
+            and AI; Maurizio covers the ground segment, mission operations, ADCS and AI. These are the gaps we already know about.
+          </p>
           <ul class="card-grid card-grid--4" role="list">
-            <li class="seat card card--dashed reveal" style="--i:0"><span class="seat__tag mono">Open seat</span><h4>Lead Avionics &amp; Hardware</h4></li>
-            <li class="seat card card--dashed reveal" style="--i:1"><span class="seat__tag mono">Open seat</span><h4>Lead Flight Software &amp; Edge AI</h4></li>
-            <li class="seat card card--dashed reveal" style="--i:2"><span class="seat__tag mono">Open seat</span><h4>COO / Program Manager</h4></li>
-            <li class="seat card card--dashed reveal" style="--i:3"><span class="seat__tag mono">Open seat</span><h4>CBO / Business Development</h4></li>
+            <li class="seat card card--dashed reveal" style="--i:0">
+              <span class="seat__tag mono">Future role</span>
+              <h4>Automation &amp; Control Engineer</h4>
+              <p>Power (EPS) and thermal control, FDIR logic and hardware-in-the-loop test benches. Nobody on the team owns the control side of the spacecraft yet.</p>
+            </li>
+            <li class="seat card card--dashed reveal" style="--i:1">
+              <span class="seat__tag mono">Future role</span>
+              <h4>Electronics / Avionics Hardware Engineer</h4>
+              <p>Design of the on-board computer board (ARM + NPU): PCB, power supplies, radiation-tolerance strategy. Our concept needs real hardware, and none of us designs boards.</p>
+            </li>
+            <li class="seat card card--dashed reveal" style="--i:2">
+              <span class="seat__tag mono">Future role</span>
+              <h4>Verification &amp; Product Assurance Engineer</h4>
+              <p>Test campaigns, software qualification and ECSS standards: what it takes for a mission to trust software it didn't write.</p>
+            </li>
+            <li class="seat card card--dashed reveal" style="--i:3">
+              <span class="seat__tag mono">Future role</span>
+              <h4>Business Development &amp; Funding</h4>
+              <p>Grant and programme applications, partnerships and investor relations, so the engineering work can be funded and kept on track.</p>
+            </li>
           </ul>
-          <p class="future-crew__cta">Want one of these seats? <a class="link" href="#contact" data-topic="careers">Get in touch</a>.</p>
+          <p class="future-crew__cta"><span class="mono">Not hiring yet — open to collaborators and future co-builders.</span>
+            <a class="link" href="#contact" data-topic="careers">Get in touch</a></p>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         11 · REFERENCES — placeholders only, real content to come
+         11 · BACKGROUND & RESOURCES — verifiable facts only, as text.
+         No third-party logos, no implied endorsement.
          ================================================================= -->
     <section class="section section--deep references" id="references" aria-labelledby="refs-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">11 — References</p>
-          <h2 id="refs-title">Background &amp; collaborations.</h2>
-          <p class="lead">Where our work comes from: universities, research and the projects behind it.</p>
+          <p class="eyebrow">11 — Background &amp; resources</p>
+          <h2 id="refs-title">Where our work comes from.</h2>
+          <p class="lead">Our academic background and the public data we work with.</p>
         </header>
-        <!-- TODO: real references (university, research, collaborations, projects).
-             Do not add names or logos until confirmed. -->
         <ul class="card-grid card-grid--3" role="list">
-          <li class="ref card card--dashed reveal" style="--i:0">
-            <span class="card__label mono">University &amp; research</span>
-            <p class="placeholder">Coming soon</p>
+          <li class="ref card reveal" style="--i:0">
+            <span class="card__label mono">Academic background</span>
+            <ul class="ref__list" role="list">
+              <li><strong>Politecnico di Bari</strong> — Giovanni Pio Martello, Computer &amp; Automation Engineering</li>
+              <li><strong>University of Padova</strong> — Daniele Di Spirito and Maurizio Camposeo</li>
+            </ul>
           </li>
-          <li class="ref card card--dashed reveal" style="--i:1">
-            <span class="card__label mono">Collaborations</span>
-            <p class="placeholder">Coming soon</p>
+          <li class="ref card reveal" style="--i:1">
+            <span class="card__label mono">Data &amp; tools</span>
+            <p>
+              <strong>NASA Fermi GBM public data</strong>, accessed through
+              <a class="link" href="https://heasarc.gsfc.nasa.gov/" target="_blank" rel="noopener">HEASARC</a>,
+              used in Giovanni's thesis on gamma-ray burst detection.
+            </p>
           </li>
           <li class="ref card card--dashed reveal" style="--i:2">
-            <span class="card__label mono">Projects &amp; publications</span>
-            <p class="placeholder">Coming soon</p>
+            <span class="card__label mono">Collaborations</span>
+            <p>We're looking for our first academic and industry partners.</p>
+            <a class="link ref__cta" href="#contact" data-topic="partnership">Propose a collaboration</a>
+          </li>
+        </ul>
+        <p class="refs-note">Mentions describe our background and the public data we use; they do not imply endorsement.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         12 · WHAT WE'RE LOOKING FOR — concrete asks, each with a contact topic
+         ================================================================= -->
+    <section class="section looking" id="looking-for" aria-labelledby="looking-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">12 — What we're looking for</p>
+          <h2 id="looking-title">Where you could help.</h2>
+          <p class="lead">We're three students at the start of a long project. These are the things that would move it forward.</p>
+        </header>
+        <ul class="card-grid card-grid--4 looking__grid" role="list">
+          <li class="ask card reveal" style="--i:0">
+            <h3>Mentors</h3>
+            <p>People with experience in space missions or space startups, to challenge our assumptions early.</p>
+            <a class="link ask__cta" href="#contact" data-topic="mentorship">Offer mentorship</a>
+          </li>
+          <li class="ask card reveal" style="--i:1">
+            <h3>Academic collaboration</h3>
+            <p>Theses, lab projects and student satellite teams where parts of the concept can be built and tested.</p>
+            <a class="link ask__cta" href="#contact" data-topic="academic">Propose a project</a>
+          </li>
+          <li class="ask card reveal" style="--i:2">
+            <h3>Technical feedback</h3>
+            <p>Mission and avionics engineers willing to review our concept and tell us where it doesn't hold up.</p>
+            <a class="link ask__cta" href="#contact" data-topic="feedback">Review our concept</a>
+          </li>
+          <li class="ask card reveal" style="--i:3">
+            <h3>Incubation</h3>
+            <p>Access to pre-incubation and incubation programmes: university incubators first, then ESA Business Incubation Centres.</p>
+            <a class="link ask__cta" href="#contact" data-topic="incubation">Talk to us</a>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- =================================================================
-         12 · CONTACT — form → Web3Forms (api.web3forms.com), forwarded to centaurinet20@gmail.com.
+         13 · CONTACT — form → Web3Forms (api.web3forms.com), forwarded to centaurinet20@gmail.com.
          With JS, js/contact.js validates and submits with fetch (no reload);
          without JS the browser posts directly and Web3Forms redirects to thank-you.html
          ================================================================= -->
     <section class="section section--grid contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <header class="reveal">
-          <p class="eyebrow">12 — Contact</p>
+          <p class="eyebrow">13 — Contact</p>
           <h2 id="contact-title">Open a channel.</h2>
           <p class="lead">Partnerships, careers, press, or just curiosity about deep-space AI — send us a message and one of the founders will read it.</p>
           <dl class="contact__meta mono">
@@ -1210,6 +1280,10 @@
               <select class="input" id="cf-topic" name="topic" required aria-describedby="cf-topic-err">
                 <option value="partnership">Partnership</option>
                 <option value="careers">Careers</option>
+                <option value="mentorship">Mentorship</option>
+                <option value="academic">Academic collaboration</option>
+                <option value="feedback">Technical feedback</option>
+                <option value="incubation">Incubation &amp; funding</option>
                 <option value="press">Press</option>
                 <option value="other" selected>Other</option>
               </select>
@@ -1265,7 +1339,8 @@
             <li><a href="#ground">Ground</a></li>
             <li><a href="#roadmap">Roadmap</a></li>
             <li><a href="#team">Team</a></li>
-            <li><a href="#references">References</a></li>
+            <li><a href="#references">Background</a></li>
+            <li><a href="#looking-for">Looking for</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>

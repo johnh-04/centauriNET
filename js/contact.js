@@ -17,7 +17,7 @@ const RULES = {
   name: (v) => (v.length < 2 ? 'Please enter your name.' : v.length > 100 ? 'That name is a bit long (max 100 characters).' : ''),
   email: (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email address.' : v.length > 190 ? 'That email is too long.' : ''),
   organization: (v) => (v.length > 150 ? 'Max 150 characters.' : ''),
-  topic: (v) => (['partnership', 'careers', 'press', 'other'].includes(v) ? '' : 'Please choose a topic.'),
+  topic: (v) => (['partnership', 'careers', 'mentorship', 'academic', 'feedback', 'incubation', 'press', 'other'].includes(v) ? '' : 'Please choose a topic.'),
   message: (v) => (v.length < 10 ? 'Tell us a little more (at least 10 characters).' : v.length > 5000 ? 'Max 5000 characters.' : ''),
 };
 
